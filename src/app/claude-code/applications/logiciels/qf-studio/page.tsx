@@ -19,16 +19,18 @@ export const metadata: Metadata = {
 // La mise a jour automatique ne depend PAS de cette page : l'application
 // lit seulement latest.json et les fichiers voisins de la zone gelee.
 // ────────────────────────────────────────────────────────────────────
-const QFSTUDIO_VERSION = "0.1.5"
+const QFSTUDIO_VERSION = "0.1.7"
 const QFSTUDIO_BASE = "https://bfcours.dev/7gOdepBMu5OY2QBKBcd7mGyA/qfstudio"
 const QFSTUDIO_INSTALLER = `${QFSTUDIO_BASE}/QF-Studio_${QFSTUDIO_VERSION}_x64-setup.exe`
 const QFSTUDIO_LATEST_NOTES: { version: string; date: string; items: string[] } = {
-  version: "0.1.5",
-  date: "1er juillet 2026",
+  version: "0.1.7",
+  date: "19 novembre 2026",
   items: [
-    "Correctif majeur : les modèles de mise en page sont bien installés, la génération de PDF fonctionne dès l'installation.",
-    "Calendrier scolaire 2026-2027 ajouté (vacances des zones A, B et C).",
-    "Compilation par lot : plus de faux délai d'attente sur les gros lots de modèles.",
+    "Éditeur rétabli : l'aperçu des questions du Générateur et l'édition des modèles (Templates) ne restent plus bloqués sur « Chargement éditeur… ». L'éditeur est intégré à l'application et fonctionne sans connexion Internet.",
+    "Nouvelle année scolaire : l'application propose de reconduire chaque progression (mêmes séries, mêmes modèles avec de nouvelles questions, ou progression vierge).",
+    "Une progression de l'an dernier ne peut plus générer de séries aux dates de l'année précédente.",
+    "Changement d'année scolaire automatique au 5 juillet, sélecteur d'année dans les paramètres et calendrier 2027-2028.",
+    "Compilation plus rapide grâce aux formats LuaLaTeX précompilés par modèle.",
   ],
 }
 
