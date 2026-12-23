@@ -19,18 +19,20 @@ export const metadata: Metadata = {
 // La mise a jour automatique ne depend PAS de cette page : l'application
 // lit seulement latest.json et les fichiers voisins de la zone gelee.
 // ────────────────────────────────────────────────────────────────────
-const QFSTUDIO_VERSION = "0.1.7"
+const QFSTUDIO_VERSION = "0.1.9"
 const QFSTUDIO_BASE = "https://bfcours.dev/7gOdepBMu5OY2QBKBcd7mGyA/qfstudio"
 const QFSTUDIO_INSTALLER = `${QFSTUDIO_BASE}/QF-Studio_${QFSTUDIO_VERSION}_x64-setup.exe`
 const QFSTUDIO_LATEST_NOTES: { version: string; date: string; items: string[] } = {
-  version: "0.1.7",
-  date: "19 novembre 2026",
+  version: "0.1.9",
+  date: "24 décembre 2026",
   items: [
-    "Éditeur rétabli : l'aperçu des questions du Générateur et l'édition des modèles (Templates) ne restent plus bloqués sur « Chargement éditeur… ». L'éditeur est intégré à l'application et fonctionne sans connexion Internet.",
-    "Nouvelle année scolaire : l'application propose de reconduire chaque progression (mêmes séries, mêmes modèles avec de nouvelles questions, ou progression vierge).",
-    "Une progression de l'an dernier ne peut plus générer de séries aux dates de l'année précédente.",
-    "Changement d'année scolaire automatique au 5 juillet, sélecteur d'année dans les paramètres et calendrier 2027-2028.",
-    "Compilation plus rapide grâce aux formats LuaLaTeX précompilés par modèle.",
+    "Banque officielle refaite de la 6e à la Terminale, en LaTeX et en Typst : automatismes des nouveaux programmes, solutions plus simples et mieux présentées. À télécharger depuis le tableau de bord (« Contenu officiel »).\r",
+    "Progression : choisissez votre rythme (période, mois, quinzaine, semaine, ou période préparée semaine par semaine).\r",
+    "IA : créez et améliorez des questions en Typst comme en LaTeX.\r",
+    "« Ajouter mon modèle… » : l'IA adapte votre propre modèle de mise en page, avec un aperçu avant l'enregistrement.\r",
+    "Progressions par défaut du collège et du brevet refaites.\r",
+    "Moteur Typst intégré, au choix à côté de LaTeX : compilation bien plus rapide, sans installer TeX.\r",
+    "Évaluations préparées pour une classe du Planning, et erreurs de compilation plus claires.",
   ],
 }
 
@@ -102,7 +104,7 @@ export default function QFStudioPage() {
                   Prérequis : packages LaTeX bfcours
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  QF-Studio génère des documents LaTeX. Installez le package <strong>bfcours</strong> pour les compiler.
+                  Utile seulement avec le moteur LaTeX : installez alors le package <strong>bfcours</strong>. Le moteur Typst, intégré, n&apos;en a pas besoin.
                 </p>
               </div>
               <ArrowRight className="w-5 h-5 text-cosmic-400 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
