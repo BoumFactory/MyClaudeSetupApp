@@ -1,4 +1,4 @@
-import { FileText, ExternalLink, Code2, GraduationCap, Play, BookOpen, Download, Terminal, Database, MessageSquare, HelpCircle, CheckCircle, Eye } from "lucide-react"
+import { FileText, ExternalLink, Code2, GraduationCap, Play, BookOpen, Download, Terminal, Database, MessageSquare, HelpCircle, CheckCircle, Eye, Headphones } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,13 +11,44 @@ export const metadata: Metadata = {
   description: "Découvrez les applications éducatives créées avec Claude Code pour l'enseignement",
 }
 
-const RECUEIL_PROMPTS = "/download/Applications_educatives/recueil-prompts/recueil-prompts-ia-eleves.html"
-
-const recueilPrompts = [
-  "16 cartes : « Je bloque sur un exercice », « Trouver mon erreur », « Réviser avant un contrôle »…",
-  "De la 6e à la Terminale, avec les chapitres et les compétences de chaque classe.",
-  "Des règles écrites dans le prompt : une question à la fois, sans donner la réponse.",
-  "Des cartes pour apprendre à vérifier une réponse de l'IA et à déclarer son usage.",
+/** Applications pour les élèves en un seul fichier HTML, à télécharger ou à ouvrir en ligne. */
+const applicationsEleves = [
+  {
+    id: "tables-multiplication",
+    titre: "Tables de multiplication en capsules",
+    icone: Headphones,
+    description:
+      "L'élève compose sa capsule : une question, un temps pour répondre dans sa tête, puis la réponse. Il l'écoute ou la regarde, puis l'emporte.",
+    fichier: "/download/Applications_educatives/tables-multiplication/tables-multiplication.html",
+    poids: "2,4 Mo",
+    image: "/images/applications/tables-multiplication.webp",
+    alt: "Tables en capsules : le choix des tables et des réglages à gauche, l'aperçu de la capsule à droite",
+    points: [
+      "Les tables de 1 à 10, au choix, et même produit par produit.",
+      "Temps de réponse, durée et questions surprises se règlent. Deux points de départ : « J'apprends » et « Je révise ».",
+      "Questions et réponses lues à voix haute, avec deux voix de synthèse.",
+      "La capsule se télécharge en audio MP3, en vidéo ou en page animée.",
+    ],
+    note: "Rien à installer, aucun compte : tout se fabrique dans le navigateur, sans rien envoyer sur Internet.",
+  },
+  {
+    id: "recueil-prompts",
+    titre: "Prompts IA pour les élèves",
+    icone: MessageSquare,
+    description:
+      "L'élève choisit sa classe et son besoin, remplit quelques cases, puis copie un prompt complet dans l'IA autorisée par son établissement. L'IA devient un tuteur, pas une machine à réponses.",
+    fichier: "/download/Applications_educatives/recueil-prompts/recueil-prompts-ia-eleves.html",
+    poids: "0,5 Mo",
+    image: "/images/applications/recueil-prompts.webp",
+    alt: "Écran d'accueil du recueil : l'élève choisit sa classe, de la 6e à la Terminale",
+    points: [
+      "16 cartes : « Je bloque sur un exercice », « Trouver mon erreur », « Réviser avant un contrôle »…",
+      "De la 6e à la Terminale, avec les chapitres et les compétences de chaque classe.",
+      "Des règles écrites dans le prompt : une question à la fois, sans donner la réponse.",
+      "Des cartes pour apprendre à vérifier une réponse de l'IA et à déclarer son usage.",
+    ],
+    note: "Un double-clic sur le fichier suffit : rien à installer, aucun compte. Rappelez aux élèves de n'écrire aucune donnée personnelle dans les cases.",
+  },
 ]
 
 /**
@@ -124,59 +155,55 @@ export default function ApplicationsEducativesPage() {
         </div>
       </section>
 
-      {/* Recueil de prompts pour les élèves : un fichier HTML autonome */}
-      <section id="recueil-prompts" className="scroll-mt-24 glass-card rounded-xl border-2 border-cosmic-500/30 p-6 md:p-8 space-y-6">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <MessageSquare className="w-6 h-6 text-cosmic-400 flex-shrink-0" />
-            Prompts IA pour les élèves
-          </h2>
-          <p className="text-muted-foreground">
-            L&apos;élève choisit sa classe et son besoin, remplit quelques cases, puis copie un prompt complet dans
-            l&apos;IA autorisée par son établissement. L&apos;IA devient un tuteur, pas une machine à réponses.
-          </p>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-6 items-start">
-          <a href="/images/applications/recueil-prompts.webp" target="_blank" rel="noopener noreferrer" title="Ouvrir l'image en grand">
-            <Image
-              src="/images/applications/recueil-prompts.webp"
-              alt="Écran d'accueil du recueil : l'élève choisit sa classe, de la 6e à la Terminale"
-              width={1280}
-              height={860}
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="h-auto w-full rounded-xl border border-white/20"
-            />
-          </a>
-          <div className="space-y-5">
-            <ul className="space-y-2.5 text-gray-300">
-              {recueilPrompts.map((texte) => (
-                <li key={texte} className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-cosmic-400 mt-1 flex-shrink-0" />
-                  <span>{texte}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-              <Button asChild variant="cosmic">
-                <a href={RECUEIL_PROMPTS} download>
-                  <Download className="w-4 h-4 mr-2" />
-                  Télécharger (HTML, 0,5 Mo)
-                </a>
-              </Button>
-              <Button asChild variant="outline">
-                <a href={RECUEIL_PROMPTS} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Ouvrir dans le navigateur
-                </a>
-              </Button>
-            </div>
-            <p className="text-sm text-gray-400">
-              Un double-clic sur le fichier suffit : rien à installer, aucun compte. Rappelez aux élèves de n&apos;écrire
-              aucune donnée personnelle dans les cases.
-            </p>
+      {/* Applications pour les élèves : un fichier HTML autonome chacune */}
+      {applicationsEleves.map((app) => (
+        <section key={app.id} id={app.id} className="scroll-mt-24 glass-card rounded-xl border-2 border-cosmic-500/30 p-6 md:p-8 space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold flex items-center gap-2">
+              <app.icone className="w-6 h-6 text-cosmic-400 flex-shrink-0" />
+              {app.titre}
+            </h2>
+            <p className="text-muted-foreground">{app.description}</p>
           </div>
-        </div>
-      </section>
+          <div className="grid lg:grid-cols-2 gap-6 items-start">
+            <a href={app.image} target="_blank" rel="noopener noreferrer" title="Ouvrir l'image en grand">
+              <Image
+                src={app.image}
+                alt={app.alt}
+                width={1280}
+                height={860}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-auto w-full rounded-xl border border-white/20"
+              />
+            </a>
+            <div className="space-y-5">
+              <ul className="space-y-2.5 text-gray-300">
+                {app.points.map((texte) => (
+                  <li key={texte} className="flex items-start gap-2">
+                    <CheckCircle className="w-4 h-4 text-cosmic-400 mt-1 flex-shrink-0" />
+                    <span>{texte}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <Button asChild variant="cosmic">
+                  <a href={app.fichier} download>
+                    <Download className="w-4 h-4 mr-2" />
+                    Télécharger (HTML, {app.poids})
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={app.fichier} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Ouvrir dans le navigateur
+                  </a>
+                </Button>
+              </div>
+              <p className="text-sm text-gray-400">{app.note}</p>
+            </div>
+          </div>
+        </section>
+      ))}
 
       {/* Liste des applications Flask */}
       {applications.length > 0 && (

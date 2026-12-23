@@ -396,6 +396,14 @@ export function buildSearchIndex(): SearchableItem[] {
       categoryLabel: 'Application éducative — Animation',
     },
     {
+      id: 'app-tables-multiplication',
+      title: 'Tables de multiplication en capsules',
+      description: "L'élève compose sa capsule audio, vidéo ou animée pour apprendre ou réviser ses tables. Un fichier HTML à télécharger ou à ouvrir en ligne.",
+      url: '/claude-code/applications/educatives#tables-multiplication',
+      tags: ['tables', 'multiplication', 'calcul mental', 'audio', 'mp3', 'vidéo', 'élèves', 'collège', 'html'],
+      categoryLabel: 'Application éducative',
+    },
+    {
       id: 'app-recueil-prompts',
       title: 'Prompts IA pour les élèves',
       description: "Recueil de 16 prompts guidés, de la 6e à la Terminale : l'IA sert de tuteur sans donner la réponse. Un fichier HTML à télécharger.",
