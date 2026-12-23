@@ -5,7 +5,7 @@ export function SectionProjets() {
   return (
     <Section id="cd-projets">
       <P>
-        Vous verrez peut-être une entrée <B>Projects</B> (projets) dans la barre latérale. <B>Vous n'en avez pas forcément
+        Vous verrez peut-être une entrée <B>Projets</B> dans la barre latérale. <B>Vous n'en avez pas forcément
         besoin.</B> Un environnement relié à vos dossiers, avec de bons skills, couvre l'essentiel du travail d'un
         enseignant.
       </P>

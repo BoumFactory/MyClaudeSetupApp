@@ -8,6 +8,9 @@ import JSZip from 'jszip'
 import fs from 'fs/promises'
 import path from 'path'
 
+// turbopackIgnore : chemins connus seulement à l'exécution. Les dossiers à embarquer
+// sont déclarés dans next.config.js (outputFileTracingIncludes).
+
 /**
  * API route pour generer et telecharger un ZIP
  * Supporte deux modes :
@@ -61,6 +64,8 @@ export async function POST(request: NextRequest) {
       const publicRoot = path.join(process.cwd(), 'public')
       const resolvedPublicRoot = path.resolve(publicRoot)
 
+      const manquants: string[] = []
+
       // Ajouter chaque item du panier
       for (const item of cartItems) {
         // Securite : empecher le path traversal
@@ -70,10 +75,10 @@ export async function POST(request: NextRequest) {
         let resolved: string
         if (sanitized.startsWith('download/') || sanitized.startsWith('render/') || sanitized.startsWith('images/')) {
           // Path deja relatif a public/
-          resolved = path.resolve(path.join(publicRoot, sanitized))
+          resolved = path.resolve(path.join(/*turbopackIgnore: true*/ publicRoot, sanitized))
         } else {
           // Fallback : chercher dans public/download/ (ancien comportement)
-          resolved = path.resolve(path.join(basePath, sanitized))
+          resolved = path.resolve(path.join(/*turbopackIgnore: true*/ basePath, sanitized))
         }
 
         // Verifier qu'on reste dans public/
@@ -83,13 +88,13 @@ export async function POST(request: NextRequest) {
         }
 
         try {
-          const stat = await fs.stat(resolved)
+          const stat = await fs.stat(/*turbopackIgnore: true*/ resolved)
           if (stat.isDirectory()) {
             await addDirectoryToZip(zip, resolved, item.name || path.basename(resolved))
           } else {
             // Pour les presentations HTML, inclure aussi les assets reveal.js references
             if (resolved.includes('Reveals') && resolved.endsWith('.html')) {
-              const htmlContent = await fs.readFile(resolved, 'utf-8')
+              const htmlContent = await fs.readFile(/*turbopackIgnore: true*/ resolved, 'utf-8')
               const presFolder = `presentations/${path.basename(resolved, '.html')}`
               zip.file(`${presFolder}/${path.basename(resolved)}`, htmlContent)
 
@@ -101,20 +106,29 @@ export async function POST(request: NextRequest) {
                 const assetFile = assetMatch[1]
                 const assetFullPath = path.join(assetsDir, assetFile)
                 try {
-                  const assetContent = await fs.readFile(assetFullPath)
+                  const assetContent = await fs.readFile(/*turbopackIgnore: true*/ assetFullPath)
                   zip.file(`${presFolder}/assets/${assetFile}`, assetContent)
                 } catch {
                   // Asset manquant, on continue
                 }
               }
             } else {
-              const content = await fs.readFile(resolved)
+              const content = await fs.readFile(/*turbopackIgnore: true*/ resolved)
               zip.file(path.basename(resolved), content)
             }
           }
         } catch (err) {
           console.warn(`[CART-ZIP] Fichier introuvable: ${resolved}`)
+          manquants.push(item.name || item.path)
         }
+      }
+
+      // Ne jamais livrer une archive qui ne contiendrait que le rapport
+      if (!Object.values(zip.files).some(f => !f.dir)) {
+        return NextResponse.json(
+          { error: 'Aucun des fichiers demandés n\'a été trouvé.' },
+          { status: 404 }
+        )
       }
 
       // Ajouter le rapport HTML
@@ -131,6 +145,8 @@ export async function POST(request: NextRequest) {
         headers: {
           'Content-Type': 'application/zip',
           'Content-Disposition': `attachment; filename="bfcours-${Date.now()}.zip"`,
+          'Content-Length': String(zipBuffer.length),
+          ...(manquants.length > 0 && { 'X-Fichiers-Manquants': encodeURIComponent(manquants.join(', ')) }),
         },
       })
     }
@@ -147,10 +163,19 @@ export async function POST(request: NextRequest) {
 
     const zipBuffer = await generateZip(files, basePath, true)
 
+    // Une archive ZIP sans aucune entrée pèse 22 octets
+    if (zipBuffer.length <= 22) {
+      return NextResponse.json(
+        { error: 'Aucun fichier n\'est sélectionné.' },
+        { status: 404 }
+      )
+    }
+
     return new NextResponse(new Uint8Array(zipBuffer), {
       headers: {
         'Content-Type': 'application/zip',
         'Content-Disposition': `attachment; filename="claude-code-${Date.now()}.zip"`,
+        'Content-Length': String(zipBuffer.length),
       },
     })
   } catch (error) {

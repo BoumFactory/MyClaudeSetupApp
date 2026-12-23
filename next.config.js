@@ -13,6 +13,13 @@ const nextConfig = {
       },
     ],
   },
+  // Fichiers lus à l'exécution par les routes de téléchargement (ZIP) : à embarquer
+  // explicitement, sinon ils manqueraient en production. La clé vise la seule
+  // route /api/download (sinon /api/download/check, etc. les embarqueraient aussi).
+  outputFileTracingIncludes: {
+    '/api/download(?![-/])': ['./public/download/**/*', './public/render/**/*', './public/images/**/*'],
+    '/api/download-package': ['./public/download/Claude-Code-Setup/**/*'],
+  },
   // Anciennes capsules Claude Desktop, réunies en une seule page à ancres
   async redirects() {
     const guide = '/claude-code/tutorials/parcours/claude-desktop'

@@ -20,23 +20,23 @@ export const SECTIONS_GUIDE_DESKTOP: SectionGuide[] = [
   {
     id: 'cd-config',
     titre: 'Aller dans l\'onglet Code',
-    description: 'Le seul onglet utile ici : dossier, modèle et mode de permission',
+    description: 'Le seul onglet utile ici : dossier, modèle, et passage rapide au mode Auto',
     duree: '10 min',
     tags: ['onglet code', 'permissions', 'modèle', 'configuration'],
   },
   {
     id: 'cd-environnements',
     titre: 'Créer ses environnements',
-    description: 'Un environnement par type de travail, avec les bons dossiers liés',
+    description: 'Un environnement par type de travail, avec les bons dossiers liés et les autres protégés',
     duree: '10 min',
-    tags: ['environnement', 'dossier', 'cours', 'applications'],
+    tags: ['environnement', 'dossier', 'cours', 'applications', 'exclure', 'hook', 'confidentialité'],
   },
   {
     id: 'cd-discussions',
     titre: 'Une tâche, une discussion',
-    description: 'Ouvrir une discussion par tâche, puis l\'archiver quand c\'est fini',
+    description: 'Une discussion par tâche, /clear pour repartir de zéro, puis archiver',
     duree: '5 min',
-    tags: ['discussion', 'session', 'archiver', 'chat'],
+    tags: ['discussion', 'session', 'archiver', 'chat', 'clear'],
   },
   {
     id: 'cd-contexte',
@@ -50,7 +50,7 @@ export const SECTIONS_GUIDE_DESKTOP: SectionGuide[] = [
     titre: 'Utiliser et entretenir ses skills',
     description: 'Des résultats reproductibles, avec des skills courts qui s\'améliorent',
     duree: '15 min',
-    tags: ['skill', 'skills', 'reproductible', 'amélioration'],
+    tags: ['skill', 'skills', 'skill-creator', 'reproductible', 'amélioration'],
   },
   {
     id: 'cd-vocal',

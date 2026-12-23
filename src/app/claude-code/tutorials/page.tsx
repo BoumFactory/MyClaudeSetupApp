@@ -143,6 +143,7 @@ const INSTALL_GUIDES = [
     borderColor: 'border-cosmic-500/20',
     guides: [
       { title: 'Claude Desktop', href: '/claude-code/tutorials/claude-desktop-install', icon: Monitor, color: 'text-emerald-400', description: 'L\'application conseillée : tout se fait dans l\'onglet Code' },
+      { title: 'Codex', href: '/claude-code/tutorials/codex', icon: AppWindow, color: 'text-slate-300', description: 'L\'agent d\'OpenAI, dans l\'application ChatGPT' },
       { title: 'Claude Code CLI', href: '/claude-code/tutorials/claude-code-install', icon: Terminal, color: 'text-cosmic-400', description: 'Interface ligne de commande — puissance maximale' },
       { title: 'Configuration initiale', href: '/claude-code/tutorials/claude-code-config', icon: Settings, color: 'text-amber-400', description: 'Permissions, modèle, et premiers réglages' },
     ],
@@ -481,6 +482,13 @@ export default function TutorialsPage() {
               </div>
             )}
           </div>
+
+          <p className="pt-6 text-center text-muted-foreground">
+            Vous utilisez plutôt ChatGPT ? Suivez le guide{' '}
+            <Link href="/claude-code/tutorials/codex" className="text-emerald-400 underline underline-offset-4 hover:text-emerald-300">
+              L&apos;application Codex, en images
+            </Link>.
+          </p>
 
           <div className="flex justify-center">
             <FlowArrow label="Ensuite" fromColor="#10b981" toColor="#8b5cf6" />

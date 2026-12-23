@@ -1,5 +1,7 @@
 import { CodeBlock } from '@/components/ui/code-block'
 import { PromptACopier } from '@/components/tutorials/creer-un-skill/PromptACopier'
+import { Capture } from './Capture'
+import { SchemaConsignes, SchemaEtapes } from './Schemas'
 import { Section } from './Section'
 import { AFaire, B, C, Doc, Encadre, Lien, Liste, P, Sous } from './ui'
 
@@ -12,6 +14,11 @@ const EMPLACEMENT = `Mes cours/
 │           └── modele.tex    votre modèle de document
 ├── Quatrième/
 └── Seconde/`
+
+const PROMPT_CREER = `Utilise le skill skill-creator pour créer un skill nommé [evaluation], rangé dans .claude/skills de ce dossier.
+But : préparer [mes évaluations de collège] à ma façon.
+Pars de ces documents, que je trouve réussis : [chemin de deux ou trois fichiers].
+Pose-moi d'abord les questions qui te manquent. Écris ensuite une première version courte, puis essaie-la sur [Thalès, 4e].`
 
 const PROMPT_INTEGRER = `Je viens de corriger ton travail : [les questions doivent aller de la plus facile à la plus difficile].
 Intègre cette remarque au skill [evaluation] :
@@ -46,17 +53,48 @@ export function SectionSkills() {
         Le texte, lui, ne sera jamais identique au mot près : Claude rédige à chaque fois. Vous relisez toujours.
       </P>
 
+      <P>Une consigne peut vivre à trois endroits. Le skill est celui du milieu :</P>
+      <SchemaConsignes fichier="CLAUDE.md" />
+
+      <Sous>Le créer : c'est Claude qui écrit</Sous>
+      <P>
+        N'écrivez pas un skill à la main. Anthropic fournit un skill fait pour cela : <B>skill-creator</B>. Il pose des
+        questions, rédige la fiche, puis aide à l'essayer. Vous apportez vos exemples et vos exigences.
+      </P>
+      <AFaire titre="créer votre premier skill">
+        <Liste
+          ordonnee
+          items={[
+            <>Cliquez sur <B>Plug-ins</B> dans la barre latérale, cherchez <C>skill-creator</C>, publié par Anthropic, et installez-le.</>,
+            <>Rassemblez deux ou trois documents dont vous êtes content.</>,
+            <>Ouvrez une nouvelle discussion dans l'environnement « Cours » et envoyez cette demande.</>,
+          ]}
+        />
+        <PromptACopier titre="Créer un skill avec skill-creator" texte={PROMPT_CREER} />
+      </AFaire>
+      <P>
+        <B>Ne cherchez pas la perfection.</B> Une première version courte, utilisée dès demain, vaut mieux qu'une longue fiche
+        jamais essayée. Vous l'améliorerez à chaque usage. Pour être guidé pas à pas, suivez{' '}
+        <Lien href="/claude-code/tutorials/creer-un-skill">Créer son propre skill</Lien>.
+      </P>
+
       <Sous>L'utiliser dans l'application</Sous>
       <Liste
         items={[
           <><B>Sans rien faire</B> : demandez « prépare l'évaluation sur Thalès ». Si la description du skill correspond, Claude l'utilise de lui-même.</>,
-          <><B>En l'appelant</B> : tapez <C>/</C> dans la zone de saisie, ou cliquez sur <B>+</B> puis <B>Slash commands</B>. Choisissez le skill, écrivez votre demande à la suite, envoyez.</>,
+          <><B>En l'appelant</B> : tapez <C>/</C> dans la zone de saisie, ou cliquez sur <B>+</B> puis <B>Commandes slash</B>. Choisissez le skill, écrivez votre demande à la suite, envoyez.</>,
         ]}
+      />
+      <Capture
+        nom="claude/skills"
+        alt="Après avoir tapé une barre oblique et le début d'un nom, la liste des skills s'affiche au-dessus de la zone de saisie."
+        reperes={['Tapez / et le début du nom', 'Choisissez votre skill']}
       />
       <PromptACopier titre="Appeler un skill nommé « evaluation »" texte="/evaluation Thalès, 4e, une heure, avec un exercice sans calculatrice" />
       <P>Appelez-le par son nom quand le résultat compte : vous êtes sûr qu'il est utilisé.</P>
 
-      <Sous>Où le ranger</Sous>
+      <Sous>Où il est rangé</Sous>
+      <P>Claude crée lui-même le dossier et les fichiers. Vérifiez seulement qu'ils sont au bon endroit :</P>
       <CodeBlock code={EMPLACEMENT} language="text" />
       <Liste
         items={[
@@ -71,7 +109,6 @@ export function SectionSkills() {
           items={[
             <>Dans l'environnement « Cours », demandez : « Quels skills sont disponibles ? »</>,
             <>Tapez <C>/</C> et parcourez la liste. Certains sont fournis avec l'application.</>,
-            <>Pas encore de skill à vous ? Suivez <Lien href="/claude-code/tutorials/creer-un-skill">Créer son propre skill</Lien> : vous partez d'un de vos documents, et Claude écrit la fiche.</>,
             <>Un skill tout juste ajouté n'apparaît pas ? Tapez <C>/reload-skills</C>.</>,
           ]}
         />
@@ -115,6 +152,17 @@ export function SectionSkills() {
         document, ou pour toutes les prochaines fois ? Dans le second cas, <B>corrigez le skill</B>. C'est Claude qui le
         modifie ; vous donnez la direction et vous validez.
       </P>
+      <SchemaEtapes
+        alt="Une boucle en quatre étapes : vous demandez un document, vous le corrigez, Claude propose de modifier le skill, vous validez. Le document suivant part de la nouvelle version."
+        etapes={[
+          ['Demander', 'une évaluation'],
+          ['Corriger', '« trop long »'],
+          ['Mettre à jour', 'Claude modifie le skill'],
+          ['Valider', 'vous relisez l\'avant et l\'après'],
+        ]}
+        boucle="Le document suivant part de la nouvelle version"
+        legende="La même remarque n'est faite qu'une fois."
+      />
       <PromptACopier titre="Intégrer une remarque au skill" texte={PROMPT_INTEGRER} />
       <P>
         Vous pouvez en faire une habitude : placez cette règle dans le <C>CLAUDE.md</C> du dossier de vos cours. Claude
@@ -133,6 +181,7 @@ export function SectionSkills() {
         liens={[
           { page: 'desktop#use-skills', titre: 'Les skills dans l\'application' },
           { page: 'skills', titre: 'Le guide complet des skills' },
+          { page: 'skills#run-evals-with-skill-creator', titre: 'Le skill-creator d\'Anthropic' },
           { page: 'skills#skill-content-lifecycle', titre: 'Ce que devient un skill dans la discussion' },
         ]}
       />

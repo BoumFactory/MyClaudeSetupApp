@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const SUITES = [
   { href: '/claude-code/tutorials/creer-un-skill', titre: 'Créer son propre skill', texte: 'À partir d\'un cours que vous avez déjà fait.' },
   { href: '/claude-code/tutorials/parcours/prompt-craft', titre: 'Mieux formuler ses demandes', texte: 'Structurer, donner des sources, se faire interroger.' },
-  { href: '/claude-code/tutorials/parcours/avance/av-subagents', titre: 'Orchestrer des sous-agents', texte: 'Produire une séquence complète en parallèle.' },
+  { href: '/claude-code/tutorials/codex', titre: 'L\'application Codex, en images', texte: 'Les mêmes habitudes, avec l\'agent d\'OpenAI.' },
 ]
 
 export default function GuideClaudeDesktopPage() {

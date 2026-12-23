@@ -1,4 +1,6 @@
 import { PromptACopier } from '@/components/tutorials/creer-un-skill/PromptACopier'
+import { Capture } from './Capture'
+import { SchemaEtapes } from './Schemas'
 import { Section } from './Section'
 import { AFaire, B, Doc, Lien, Liste, P, Sous } from './ui'
 
@@ -13,6 +15,16 @@ export function SectionConnecteurs() {
         Un <B>connecteur</B> relie Claude à un service extérieur. Pour préparer des cours, vous en aurez <B>rarement
         besoin</B> : vos fichiers sont déjà dans l'environnement. N'en ajoutez un que si un service vous sert vraiment.
       </P>
+      <SchemaEtapes
+        alt="Vous faites une demande à Claude. Claude passe par le connecteur, qui agit dans votre compte Canva."
+        etapes={[
+          ['Vous', '« Crée une affiche »'],
+          ['Claude', 'rédige et organise'],
+          ['Le connecteur', 'transmet la demande'],
+          ['Canva', 'crée dans votre compte'],
+        ]}
+        legende="Vos fichiers de cours, eux, sont lus directement : aucun connecteur n'est nécessaire."
+      />
 
       <Sous>Un exemple utile : Canva</Sous>
       <P>
@@ -20,11 +32,16 @@ export function SectionConnecteurs() {
         créations, d'en préparer de nouvelles et de les exporter.
       </P>
       <AFaire titre="seulement si vous utilisez Canva">
+        <Capture
+          nom="claude/connecteurs"
+          alt="Le menu + est ouvert sur Connecteurs : Canva est relié, et une entrée permet de parcourir les connecteurs."
+          reperes={['Le bouton +', 'Connecteurs, puis « Parcourir les connecteurs »', 'L\'autre chemin : Plug-ins, dans la barre latérale']}
+        />
         <Liste
           ordonnee
           items={[
             <>Cliquez sur <B>+</B> à côté de la zone de saisie.</>,
-            <>Choisissez <B>Add connectors</B>, ou <B>Connectors</B> puis <B>Browse connectors</B>. Si aucun n'apparaît, cliquez sur <B>Plugins</B> dans la barre latérale.</>,
+            <>Choisissez <B>Ajouter des connecteurs</B>, ou <B>Connecteurs</B> puis <B>Parcourir les connecteurs</B>. Si aucun n'apparaît, cliquez sur <B>Plug-ins</B> dans la barre latérale.</>,
             <>Cherchez Canva, lancez la connexion et identifiez-vous sur votre compte Canva.</>,
             <>De retour dans la discussion, essayez cette demande.</>,
           ]}
@@ -41,7 +58,7 @@ export function SectionConnecteurs() {
       <Liste
         items={[
           <>Un connecteur donne à Claude les droits de <B>votre</B> compte. Ne reliez pas une messagerie ou un espace qui contient des données d'élèves.</>,
-          <>Vous ne vous en servez plus ? Retirez-le : <B>Customize</B> ou <B>Plugins</B> dans la barre latérale, puis <B>Connectors</B>.</>,
+          <>Vous ne vous en servez plus ? Retirez-le : <B>Personnaliser</B> ou <B>Plug-ins</B> dans la barre latérale, puis <B>Connecteurs</B>.</>,
         ]}
       />
       <P>

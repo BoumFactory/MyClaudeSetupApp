@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AddToCartButton } from "@/components/cart/AddToCartButton"
 import type { CartItem } from "@/types/cart-theme"
+import { enregistrerZip, signalerErreurZip } from '@/lib/telecharger-zip'
 
 interface PresentationViewerProps {
   presentationUrl: string // URL du fichier HTML de la présentation
@@ -271,28 +272,9 @@ export function PresentationViewer({ presentationUrl, title, initialSlide }: Pre
       // Appeler l'API pour obtenir le package ZIP complet avec les assets
       const response = await fetch(`/api/download-presentation?filename=${encodeURIComponent(filename)}`)
 
-      if (!response.ok) {
-        throw new Error('Erreur lors du téléchargement')
-      }
-
-      const blob = await response.blob()
-
-      // Créer un lien de téléchargement
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = filename.replace('.html', '.zip')
-
-      // Déclencher le téléchargement
-      document.body.appendChild(link)
-      link.click()
-
-      // Nettoyer
-      document.body.removeChild(link)
-      window.URL.revokeObjectURL(url)
+      await enregistrerZip(response, filename.replace('.html', '.zip'))
     } catch (error) {
-      console.error('Erreur lors du téléchargement:', error)
-      alert('Une erreur est survenue lors du téléchargement. Veuillez réessayer.')
+      signalerErreurZip(error)
     }
   }
 

@@ -1,4 +1,5 @@
 import { PromptACopier } from '@/components/tutorials/creer-un-skill/PromptACopier'
+import { Capture } from './Capture'
 import { Section } from './Section'
 import { AFaire, B, C, Doc, Encadre, Lien, Liste, P, Sous } from './ui'
 
@@ -38,6 +39,11 @@ export function SectionVocal() {
         verticales, la plus haute au milieu. Pour raccrocher, cliquez sur <B>End call</B>. Les demandes d'autorisation et
         les plans se valident toujours <B>à l'écran</B>.
       </P>
+      <Capture
+        nom="claude/vocal"
+        alt="La zone de saisie contient une demande dictée. Le bouton pour parler à Claude, cinq barres verticales, est à gauche du bouton d'envoi."
+        reperes={['Le bouton « Talk to Claude »']}
+      />
       <P>
         La fonction est en bêta sur les offres Pro, Max, Ultra et Team. Si le bouton n'apparaît pas, votre compte ou votre
         version ne l'a pas encore.

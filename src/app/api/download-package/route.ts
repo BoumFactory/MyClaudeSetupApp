@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
       headers: {
         'Content-Type': 'application/zip',
         'Content-Disposition': `attachment; filename="claude-setup-${pkg.id}.zip"`,
+        'Content-Length': String(zipBuffer.length),
       },
     })
   } catch (error) {

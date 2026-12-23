@@ -128,6 +128,13 @@ export function buildSearchIndex(): SearchableItem[] {
       tags: ['vscode', 'snippets', 'raccourcis', 'autocomplétion', 'latex', 'macros'],
     },
     {
+      id: 'guide-codex',
+      title: 'L\'application Codex, en images',
+      description: 'Projet relié à ses cours, autorisations, un chat par tâche, compactage, skills et AGENTS.md',
+      url: '/claude-code/tutorials/codex',
+      tags: ['codex', 'chatgpt', 'openai', 'application', 'agents.md', 'skills', 'compactage', 'projet'],
+    },
+    {
       id: 'claude-desktop-install',
       title: 'Installation Claude Desktop',
       description: 'Installer et configurer l\'application Claude Desktop',

@@ -15,6 +15,7 @@ import { useCart } from "@/contexts/CartContext"
 import { useCartTheme } from "@/contexts/CartThemeContext"
 import { triggerCartToast } from "@/components/cart/CartToast"
 import type { CartItem } from "@/types/cart-theme"
+import { enregistrerZip } from '@/lib/telecharger-zip'
 
 interface FileExplorerProps {
   files: DownloadableItem[]
@@ -128,20 +129,7 @@ export function FileExplorer({ files: initialFiles, basePath }: FileExplorerProp
         }),
       })
 
-      if (!response.ok) {
-        throw new Error('Erreur lors de la génération du ZIP')
-      }
-
-      // Télécharger le fichier
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `claude-code-${Date.now()}.zip`
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
+      await enregistrerZip(response, `claude-code-${Date.now()}.zip`)
 
       // Enregistrer le téléchargement dans les analytics
       try {

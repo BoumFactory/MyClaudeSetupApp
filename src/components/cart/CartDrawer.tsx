@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 import { HelpCircle, X } from 'lucide-react'
 import { ALL_PACKAGES, findRedundantPackages } from '@/data/ai-packages'
 import type { PackageId } from '@/data/ai-packages'
+import { enregistrerZip, signalerErreurZip } from '@/lib/telecharger-zip'
 
 interface CartDrawerProps {
   /** Contrôle l'ouverture du drawer */
@@ -89,21 +90,9 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ packageId: pkgId }),
           })
-          if (!response.ok) {
-            const errBody = await response.text().catch(() => 'no body')
-            throw new Error(`Erreur ZIP package ${pkgId}: ${response.status} — ${errBody}`)
-          }
-          const blob = await response.blob()
-          const url = window.URL.createObjectURL(blob)
-          const a = document.createElement('a')
-          a.href = url
-          a.download = `claude-setup-${pkgId}.zip`
-          document.body.appendChild(a)
-          a.click()
+          await enregistrerZip(response, `claude-setup-${pkgId}.zip`)
           // Laisser le temps au navigateur d'initier le téléchargement
           await new Promise(resolve => setTimeout(resolve, 500))
-          window.URL.revokeObjectURL(url)
-          document.body.removeChild(a)
         }
       }
 
@@ -117,24 +106,12 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
             themeName: theme.name,
           }),
         })
-        if (!response.ok) {
-            const errBody = await response.text().catch(() => 'no body')
-            throw new Error(`Erreur ZIP regular: ${response.status} — ${errBody}`)
-          }
-        const blob = await response.blob()
-        const url = window.URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `bfcours-${Date.now()}.zip`
-        document.body.appendChild(a)
-        a.click()
-        window.URL.revokeObjectURL(url)
-        document.body.removeChild(a)
+        await enregistrerZip(response, `bfcours-${Date.now()}.zip`)
       }
 
       clearCart()
-    } catch (err: any) {
-      console.error('Erreur téléchargement panier:', err?.message || err)
+    } catch (err) {
+      signalerErreurZip(err)
     } finally {
       setIsDownloading(false)
     }

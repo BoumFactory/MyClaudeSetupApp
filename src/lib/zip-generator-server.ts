@@ -117,6 +117,7 @@ async function addItemsToZip(
         console.log(`[ZIP] ✓ Fichier ajouté avec succès: ${zipPath}`)
       } catch (error) {
         console.error(`[ZIP] ✗ Erreur lors de l'ajout du fichier ${fullPath} :`, error)
+        throw error
       }
     }
   }

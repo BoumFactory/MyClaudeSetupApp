@@ -77,6 +77,12 @@ export function MainNav() {
               description: "Parcours principal, conseillé"
             },
             {
+              title: "Codex",
+              href: "/claude-code/tutorials/codex",
+              icon: Terminal,
+              description: "L'application d'OpenAI, en images"
+            },
+            {
               title: "Quick View",
               href: "/claude-code/tutorials/parcours/quick-view",
               icon: Shuffle,

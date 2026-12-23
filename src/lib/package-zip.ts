@@ -13,6 +13,8 @@ import path from 'path'
  * d'un pack sans lancer le serveur (un route.ts ne peut exporter que GET, POST…).
  */
 
+// turbopackIgnore : chemins connus seulement à l'exécution. Les dossiers à embarquer
+// sont déclarés dans next.config.js (outputFileTracingIncludes).
 const SETUP_BASE = path.join(process.cwd(), 'public', 'download', 'Claude-Code-Setup')
 const CLAUDE_SETUP = path.join(SETUP_BASE, 'claude-setup')
 const PRESENTATION_DIR = '.claude/diaporama'
@@ -48,7 +50,7 @@ export async function buildPackageZip(pkg: AIPackage<PackageId>): Promise<JSZip>
 
   // 1. Add shared folders (hooks, scripts, base-scripts, assets)
   for (const folder of SHARED_FOLDERS) {
-    const folderPath = path.join(CLAUDE_SETUP, folder)
+    const folderPath = path.join(/*turbopackIgnore: true*/ CLAUDE_SETUP, folder)
     await addDirectoryToZip(zip, folderPath, `.claude/${folder}`)
   }
 
@@ -72,7 +74,7 @@ export async function buildPackageZip(pkg: AIPackage<PackageId>): Promise<JSZip>
 
   // 8. Add CLAUDE.md at root
   if (pkg.claudeMdFile) {
-    const claudeMdPath = path.join(SETUP_BASE, pkg.claudeMdFile)
+    const claudeMdPath = path.join(/*turbopackIgnore: true*/ SETUP_BASE, pkg.claudeMdFile)
     if (await exists(claudeMdPath)) {
       const content = await fs.readFile(claudeMdPath)
       zip.file('CLAUDE.md', content)
@@ -94,7 +96,7 @@ export async function buildPackageZip(pkg: AIPackage<PackageId>): Promise<JSZip>
 
 async function addSkills(zip: JSZip, skills: string[]): Promise<void> {
   for (const skill of skills) {
-    const skillPath = path.join(CLAUDE_SETUP, 'skills', skill)
+    const skillPath = path.join(/*turbopackIgnore: true*/ CLAUDE_SETUP, 'skills', skill)
     if (await exists(skillPath)) {
       await addDirectoryToZip(zip, skillPath, `.claude/skills/${skill}`)
     }

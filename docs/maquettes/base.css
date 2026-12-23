@@ -1,0 +1,90 @@
+/* Structure commune aux maquettes ; les couleurs viennent de body.claude ou body.codex. */
+* { box-sizing: border-box; margin: 0; }
+html { overflow: hidden; }
+/* Taille fixe : les repères sont posés avant que Chrome ait sa taille finale. */
+body { position: relative; width: 1000px; height: 620px; overflow: hidden; }
+body { font: 14px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--texte); background: var(--fond); -webkit-font-smoothing: antialiased; }
+svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+body.claude { --fond: #faf9f5; --barre: #f4f3ec; --carte: #ffffff; --bord: #dedcd1; --texte: #1f1e1d; --doux: #73726c; --actif: #e8e6dc; --accent: #d97757; --bouton: #1f1e1d; --rayon: 14px; }
+body.codex { --fond: #ffffff; --barre: #f7f7f7; --carte: #ffffff; --bord: #e4e4e4; --texte: #1c1c1c; --doux: #6f6f6f; --actif: #ebebeb; --accent: #0a84ff; --bouton: #1c1c1c; --rayon: 20px; }
+
+.fenetre { display: grid; grid-template-rows: 34px 1fr; width: 100%; height: 100%; background: var(--barre); }
+.titre { display: flex; align-items: center; gap: 14px; padding: 0 14px; color: var(--doux); }
+.titre .sys { margin-left: auto; display: flex; gap: 22px; }
+.corps { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 0; }
+.corps.panneau { grid-template-columns: 224px minmax(0, 1fr) 250px; }
+.cote { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; min-height: 0; }
+.zone { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--fond); border-left: 1px solid var(--bord); border-top: 1px solid var(--bord); }
+.codex .zone { border-top-left-radius: 12px; }
+.droite { background: var(--fond); border-left: 1px solid var(--bord); border-top: 1px solid var(--bord); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.l { display: flex; align-items: center; gap: 9px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; overflow: hidden; }
+.l > span { overflow: hidden; text-overflow: ellipsis; }
+.l.on { background: var(--actif); }
+.l .fin { margin-left: auto; }
+.l.sous { padding-left: 32px; }
+.doux { color: var(--doux); }
+.petit { font-size: 12.5px; }
+.gras { font-weight: 600; }
+.tete { padding: 12px 9px 4px; font-size: 12.5px; color: var(--doux); font-weight: 600; }
+.pied { margin-top: auto; }
+.onglets { display: flex; gap: 2px; padding: 3px; margin-bottom: 8px; border-radius: 10px; background: var(--actif); }
+.onglets div { flex: 1; text-align: center; padding: 4px 0; border-radius: 8px; color: var(--doux); }
+.onglets .on { background: var(--carte); color: var(--texte); font-weight: 600; box-shadow: 0 1px 2px #0002; }
+.rond { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #8a9a8b; color: #fff; font-size: 10px; font-weight: 600; flex: none; }
+.anneau { width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(var(--accent) 34%, var(--bord) 0); mask: radial-gradient(circle, #0000 5px, #000 5.5px); }
+.point { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+
+.entete { display: flex; align-items: center; gap: 8px; padding: 11px 18px; font-weight: 600; }
+.entete .fin { margin-left: auto; display: flex; gap: 14px; color: var(--doux); }
+.fil { flex: 1; min-height: 0; padding: 8px 40px; display: flex; flex-direction: column; gap: 13px; overflow: hidden; }
+.moi { align-self: flex-end; max-width: 78%; padding: 9px 14px; border-radius: 14px; background: var(--actif); }
+.outil { display: flex; align-items: center; gap: 8px; color: var(--doux); font-size: 13px; }
+.centre { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; text-align: center; }
+.centre h1 { font-size: 27px; font-weight: 500; }
+.claude .centre h1, .claude .dialogue h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+
+.saisie { margin: 0 34px 16px; }
+.boite { border: 1px solid var(--bord); border-radius: var(--rayon); background: var(--carte); padding: 12px 14px 10px; box-shadow: 0 3px 14px #0000000d; }
+.boite .texte { min-height: 26px; }
+.outils { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.outils .fin { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.rangee { display: flex; align-items: center; gap: 6px; padding: 8px 4px 0; font-size: 13px; }
+.rangee .fin { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.puce { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px; color: var(--doux); white-space: nowrap; }
+.puce.on { background: var(--actif); color: var(--texte); }
+.puce svg { width: 14px; height: 14px; }
+.envoi { width: 28px; height: 28px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.codex .rangee { padding: 7px 14px; margin: 0 14px; background: #f3f5f4; border-radius: 14px 14px 0 0; }
+.codex .puce { color: var(--texte); }
+.codex .b.plein { border-radius: 18px; }
+.reglette { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--accent) 66%, #e4e4e4 0); position: relative; }
+.reglette i { position: absolute; left: 60%; top: -2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px #0005; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+.codex .envoi { border-radius: 50%; background: #5b8def; }
+
+.menu { position: absolute; z-index: 5; min-width: 230px; padding: 6px; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); box-shadow: 0 10px 34px #00000026; font-size: 13.5px; }
+.menu .l { padding: 7px 10px; }
+.menu hr, .carte hr { border: 0; border-top: 1px solid var(--bord); margin: 5px 4px; }
+.menu .deux { align-items: flex-start; white-space: normal; }
+.menu .deux p { color: var(--doux); font-size: 12.5px; }
+.voile { position: absolute; inset: 0; background: #0000003d; display: grid; place-items: center; z-index: 6; }
+.dialogue { width: 450px; padding: 22px; border-radius: 16px; background: var(--fond); box-shadow: 0 18px 60px #0004; display: flex; flex-direction: column; gap: 13px; }
+.dialogue h2 { font-size: 21px; font-weight: 600; }
+.champ { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid var(--bord); border-radius: 9px; background: var(--carte); }
+.champ .fin { margin-left: auto; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+.b { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border: 1px solid var(--bord); border-radius: 9px; background: var(--carte); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.b.plein { background: var(--bouton); border-color: var(--bouton); color: #fff; }
+.carte { border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); padding: 11px 13px; display: flex; flex-direction: column; gap: 7px; }
+.carte .l { padding: 3px 0; }
+.diff { font: 12.5px/1.6 Consolas, monospace; border-radius: 8px; overflow: hidden; border: 1px solid var(--bord); }
+.diff div { padding: 1px 10px; white-space: pre; }
+.diff .moins { background: #fbe4e1; } .diff .plus { background: #dff2e1; }
+.jauge { height: 8px; border-radius: 4px; background: var(--actif); display: flex; overflow: hidden; }
+code { font: 13px Consolas, monospace; background: var(--actif); padding: 1px 5px; border-radius: 5px; }
+
+/* Repères numérotés posés par maquettes.js sur les éléments data-n */
+.repere { position: absolute; z-index: 20; border: 2.5px solid #d9480f; border-radius: 10px; }
+.repere b { position: absolute; left: -13px; top: -13px; width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; background: #d9480f; color: #fff; font-size: 14px; box-shadow: 0 0 0 2.5px #fff; }

@@ -66,7 +66,7 @@ export function SchemaSousChat() {
   )
 }
 
-function Ligne({ nom, children }: { nom: string; children: React.ReactNode }) {
+export function Ligne({ nom, children }: { nom: string; children: React.ReactNode }) {
   return (
     <div className="sm:flex sm:items-center sm:gap-3">
       <span className="block text-sm text-gray-300 sm:w-48 sm:shrink-0">{nom}</span>
@@ -75,7 +75,7 @@ function Ligne({ nom, children }: { nom: string; children: React.ReactNode }) {
   )
 }
 
-function Legende({ couleur, children }: { couleur: string; children: React.ReactNode }) {
+export function Legende({ couleur, children }: { couleur: string; children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2">
       <span className={cn('h-3 w-3 shrink-0 rounded-sm', couleur)} /> {children}
@@ -83,6 +83,6 @@ function Legende({ couleur, children }: { couleur: string; children: React.React
   )
 }
 
-function Bloc({ className, children }: { className: string; children: React.ReactNode }) {
+export function Bloc({ className, children }: { className: string; children: React.ReactNode }) {
   return <div className={cn('rounded-lg border px-3 py-2 text-center text-sm text-gray-100', className)}>{children}</div>
 }

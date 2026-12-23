@@ -8,6 +8,7 @@ import { triggerCartToast } from '@/components/cart/CartToast'
 import { Download, Check, Package, ArrowRight, BookOpen, FolderTree, Sparkles, AlertTriangle, FileText, ExternalLink } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { CartItem } from '@/types/cart-theme'
+import { enregistrerZip, signalerErreurZip } from '@/lib/telecharger-zip'
 
 // ────────────────────────────────────────────────────────────────────
 // Bundles LaTeX téléchargeables — bfcours seul OU bfcours + ProfDeleuze.
@@ -229,21 +230,9 @@ export default function DownloadLatexPackagesPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ cartItems, themeName: 'Pack LaTeX' }),
       })
-      if (!response.ok) {
-        const errBody = await response.text().catch(() => 'no body')
-        throw new Error(`Erreur ZIP: ${response.status} — ${errBody}`)
-      }
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `bfcours-latex-${bundle.id}.zip`
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
+      await enregistrerZip(response, `bfcours-latex-${bundle.id}.zip`)
     } catch (err) {
-      console.error('Erreur telechargement package LaTeX:', err)
+      signalerErreurZip(err)
     } finally {
       setDownloading(null)
     }

@@ -7,6 +7,7 @@ import { AddToCartButton } from '@/components/cart/AddToCartButton'
 import { Download, Check, AlertTriangle, ArrowUp, Package, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { CartItem } from '@/types/cart-theme'
+import { enregistrerZip, signalerErreurZip } from '@/lib/telecharger-zip'
 
 const tierColors: Record<PackageTier, { border: string; bg: string; badge: string; text: string; glow: string }> = {
   generaliste: {
@@ -147,21 +148,9 @@ export default function DownloadAIPackagesPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packageId }),
       })
-      if (!response.ok) {
-        const errBody = await response.text().catch(() => 'no body')
-        throw new Error(`Erreur ZIP: ${response.status} — ${errBody}`)
-      }
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `claude-setup-${packageId}.zip`
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
+      await enregistrerZip(response, `claude-setup-${packageId}.zip`)
     } catch (err) {
-      console.error('Erreur telechargement package:', err)
+      signalerErreurZip(err)
     } finally {
       setDownloading(null)
     }
