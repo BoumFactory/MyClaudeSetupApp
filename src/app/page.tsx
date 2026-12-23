@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code2, BookOpen, Download, AlertCircle, ChevronRight, Zap, GraduationCap, Video, Presentation } from "lucide-react";
+import { Code2, BookOpen, Download, ChevronRight, Zap, GraduationCap, Video, Presentation } from "lucide-react";
 import changelogs from "@/data/changelogs.json";
 
 const TYPE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
@@ -13,22 +13,6 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16">
-      {/* Disclaimer - Site en construction */}
-      <section className="glass-card rounded-xl p-4 md:p-6 border-l-4 border-nebula-400">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-lg bg-nebula-900/50 flex items-center justify-center flex-shrink-0">
-            <AlertCircle className="w-5 h-5 text-nebula-400" />
-          </div>
-          <div className="space-y-1">
-            <h3 className="font-semibold text-nebula-400">Site en construction</h3>
-            <p className="text-sm text-muted-foreground">
-              Ce site est actuellement en développement. Il peut contenir des erreurs et
-              sera modifié régulièrement jusqu&apos;à sa stabilisation. Merci de votre compréhension.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Hero Section */}
       <section className="text-center space-y-6 py-12">
         <h1 className="text-5xl md:text-7xl font-bold glow-text">

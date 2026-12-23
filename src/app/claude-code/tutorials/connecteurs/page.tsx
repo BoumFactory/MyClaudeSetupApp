@@ -294,14 +294,14 @@ export default function ConnecteursPage() {
           ))}
         </div>
         <p className="text-sm text-muted-foreground">
-          Pour aller plus loin côté Claude Desktop, la capsule{" "}
+          Pour les ajouter depuis l&apos;onglet Code de Claude Desktop, voyez la section{" "}
           <Link
-            href="/claude-code/tutorials/parcours/claude-desktop/cd-extensions"
+            href="/claude-code/tutorials/parcours/claude-desktop#cd-connecteurs"
             className="text-sky-400 hover:underline"
           >
-            Extensions MCP
+            Ajouter un connecteur, si besoin
           </Link>{" "}
-          montre les extensions et connecteurs de l&apos;application.
+          du guide Claude Desktop.
         </p>
       </section>
     </div>

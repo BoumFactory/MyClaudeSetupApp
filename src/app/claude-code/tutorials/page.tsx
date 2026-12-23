@@ -26,6 +26,8 @@ import {
   Plug,
   Blocks,
   AppWindow,
+  Package,
+  Star,
 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -33,6 +35,7 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb"
 import { ProgressBar } from "@/components/tutorials/ProgressBar"
 import { useTutorialProgress } from "@/contexts/TutorialProgressContext"
 import { PARCOURS, CAPSULES } from "@/data/parcours"
+import { GUIDE_DESKTOP_URL, SECTIONS_GUIDE_DESKTOP } from "@/data/claude-desktop-guide"
 import { cn } from "@/lib/utils"
 
 /** Mapping noms d'icônes vers composants Lucide */
@@ -118,6 +121,17 @@ const INSTALL_GUIDES = [
       { title: 'VS Code + MiKTeX', href: '/claude-code/tutorials/vscode-miktex', icon: FileText, color: 'text-sky-400', description: 'Éditeur de code et compilateur LaTeX pour les documents' },
       { title: 'Snippets VS Code', href: '/claude-code/tutorials/vscode-snippets', icon: FileText, color: 'text-sky-400', description: 'Raccourcis et autocomplétion pour vos macros LaTeX, écrits par Claude Code' },
       { title: 'Git pour Windows', href: '/claude-code/tutorials/git-install', icon: GitBranch, color: 'text-orange-400', description: 'Git Bash, le terminal que Claude Code utilise sous Windows' },
+    ],
+  },
+  {
+    category: 'Créer ses applications',
+    icon: AppWindow,
+    color: 'text-amber-400',
+    bg: 'bg-amber-500/10',
+    borderColor: 'border-amber-500/20',
+    guides: [
+      { title: 'Demander une application modulaire', href: '/claude-code/tutorials/architecture-modulaire', icon: Blocks, color: 'text-emerald-400', description: 'À lire en premier : de petits fichiers, un script de build, un seul fichier final dans dist' },
+      { title: 'Première app en Go', href: '/claude-code/tutorials/premiere-app-go', icon: Package, color: 'text-cyan-400', description: 'Des applications de bureau légères, avec très peu de choses à installer' },
       { title: 'Première app React + Tauri', href: '/claude-code/tutorials/premiere-app-tauri', icon: AppWindow, color: 'text-amber-400', description: 'Une application locale demandée à l\'agent : logiciels, workspace partagé, installeur' },
     ],
   },
@@ -128,7 +142,7 @@ const INSTALL_GUIDES = [
     bg: 'bg-cosmic-500/10',
     borderColor: 'border-cosmic-500/20',
     guides: [
-      { title: 'Claude Desktop', href: '/claude-code/tutorials/claude-desktop-install', icon: Monitor, color: 'text-emerald-400', description: 'Application graphique — idéal pour débuter sans terminal' },
+      { title: 'Claude Desktop', href: '/claude-code/tutorials/claude-desktop-install', icon: Monitor, color: 'text-emerald-400', description: 'L\'application conseillée : tout se fait dans l\'onglet Code' },
       { title: 'Claude Code CLI', href: '/claude-code/tutorials/claude-code-install', icon: Terminal, color: 'text-cosmic-400', description: 'Interface ligne de commande — puissance maximale' },
       { title: 'Configuration initiale', href: '/claude-code/tutorials/claude-code-config', icon: Settings, color: 'text-amber-400', description: 'Permissions, modèle, et premiers réglages' },
     ],
@@ -248,7 +262,10 @@ const COMPETENCES = [
     color: 'text-emerald-400',
     bg: 'bg-emerald-500/10',
     items: [
-      { label: 'Installer Claude Desktop ou Claude Code', parcours: 'claude-desktop', capsule: 'cd-install' },
+      { label: 'Installer Claude Desktop', parcours: 'claude-desktop', capsule: 'cd-install' },
+      { label: 'Créer un environnement par type de travail et y lier ses dossiers', parcours: 'claude-desktop', capsule: 'cd-environnements' },
+      { label: 'Ouvrir une discussion par tâche, puis l\'archiver', parcours: 'claude-desktop', capsule: 'cd-discussions' },
+      { label: 'Économiser le contexte avec des sous-chats et le compactage', parcours: 'claude-desktop', capsule: 'cd-contexte' },
       { label: 'Configurer les permissions et le modèle', parcours: 'claude-code', capsule: 'cc-config' },
       { label: 'Comprendre l\'architecture agents + skills', parcours: 'quick-view', capsule: 'qv-overview' },
     ],
@@ -364,52 +381,45 @@ function FlowArrow({ label, fromColor = '#8b5cf6', toColor = '#8b5cf6' }: { labe
   )
 }
 
-/** Connecteur Y (split vers 2 branches) */
-function FlowSplit() {
+/** Parcours principal, mis en avant avec son sommaire */
+function ParcoursConseille({ parcours }: { parcours: typeof PARCOURS[0] }) {
+  const { isCompleted } = useTutorialProgress()
   return (
-    <div className="flex justify-center py-2">
-      <svg width="300" height="48" viewBox="0 0 300 48" fill="none" className="drop-shadow-lg">
-        <defs>
-          <linearGradient id="split-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0.5" />
-          </linearGradient>
-        </defs>
-        {/* Ligne verticale du tronc */}
-        <rect x="148" y="0" width="4" height="16" rx="2" fill="url(#split-grad)" />
-        {/* Branche gauche */}
-        <path d="M150 16 Q150 32 75 40" stroke="#10b981" strokeWidth="3" strokeOpacity="0.5" fill="none" strokeLinecap="round" />
-        {/* Branche droite */}
-        <path d="M150 16 Q150 32 225 40" stroke="#818cf8" strokeWidth="3" strokeOpacity="0.5" fill="none" strokeLinecap="round" />
-        {/* Pointe gauche */}
-        <polygon points="75,34 69,44 81,44" fill="#10b981" fillOpacity="0.6" />
-        {/* Pointe droite */}
-        <polygon points="225,34 219,44 231,44" fill="#818cf8" fillOpacity="0.6" />
-      </svg>
-    </div>
-  )
-}
-
-/** Connecteur merge (2 branches vers 1) */
-function FlowMerge() {
-  return (
-    <div className="flex justify-center py-2">
-      <svg width="300" height="48" viewBox="0 0 300 48" fill="none" className="drop-shadow-lg">
-        <defs>
-          <linearGradient id="merge-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.6" />
-          </linearGradient>
-        </defs>
-        {/* Branche gauche */}
-        <path d="M75 8 Q75 24 150 32" stroke="#10b981" strokeWidth="3" strokeOpacity="0.5" fill="none" strokeLinecap="round" />
-        {/* Branche droite */}
-        <path d="M225 8 Q225 24 150 32" stroke="#818cf8" strokeWidth="3" strokeOpacity="0.5" fill="none" strokeLinecap="round" />
-        {/* Ligne verticale du tronc */}
-        <rect x="148" y="32" width="4" height="8" rx="2" fill="url(#merge-grad)" />
-        {/* Pointe */}
-        <polygon points="150,48 142,40 158,40" fill="#8b5cf6" fillOpacity="0.6" />
-      </svg>
+    <div className="glass-card rounded-2xl border-2 border-emerald-500/60 p-6 md:p-8 space-y-6 shadow-lg shadow-emerald-500/10">
+      <div className="flex flex-col md:flex-row md:items-center gap-5">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
+          <Monitor className="w-8 h-8 text-white" />
+        </div>
+        <div className="space-y-2 flex-1">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">
+            <Star className="w-3.5 h-3.5" />
+            Parcours principal, conseillé
+          </span>
+          <h3 className="text-2xl md:text-3xl font-bold">{parcours.title}</h3>
+          <p className="text-muted-foreground">{parcours.description}</p>
+        </div>
+        <Button asChild className="bg-emerald-600 hover:bg-emerald-500 text-white shrink-0">
+          <Link href={GUIDE_DESKTOP_URL}>Suivre le guide &rarr;</Link>
+        </Button>
+      </div>
+      <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        {SECTIONS_GUIDE_DESKTOP.map((section, i) => (
+          <li key={section.id}>
+            <Link
+              href={`${GUIDE_DESKTOP_URL}#${section.id}`}
+              className="flex items-center gap-2.5 h-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-gray-200 hover:bg-white/10 hover:border-emerald-500/40 transition-colors"
+            >
+              {isCompleted(section.id) ? (
+                <CheckCircle className="w-5 h-5 text-green-400 shrink-0" />
+              ) : (
+                <span className="w-5 text-center font-semibold text-emerald-400 shrink-0">{i + 1}</span>
+              )}
+              {section.titre}
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <ProgressBar parcoursId={parcours.id} showLabel={false} />
     </div>
   )
 }
@@ -441,8 +451,8 @@ export default function TutorialsPage() {
           Tutoriels
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Choisissez votre parcours de formation et progressez à votre rythme.
-          Chaque parcours est composé de capsules interactives avec suivi de progression.
+          Commencez par le guide Claude Desktop : c&apos;est le parcours principal.
+          Les autres parcours le complètent, à votre rythme.
         </p>
       </section>
 
@@ -453,36 +463,30 @@ export default function TutorialsPage() {
         </h2>
 
         <div className="max-w-5xl mx-auto">
-          {/* 1. Quick View */}
-          {quickView && (
-            <div className="max-w-lg mx-auto">
-              <ParcoursCard parcours={quickView} />
-            </div>
-          )}
+          {/* 1. Claude Desktop : parcours principal */}
+          {desktop && <ParcoursConseille parcours={desktop} />}
 
-          {/* Flèche split */}
-          <FlowSplit />
-
-          {/* 2. Desktop OU CLI */}
-          <div className="relative">
-            <div className="absolute -top-1 left-1/2 -translate-x-1/2 z-10">
-              <span className="text-xs font-medium text-muted-foreground bg-background/90 backdrop-blur-sm px-3 py-1 rounded-full border border-dashed border-white/20">
-                Choisissez votre interface
-              </span>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6 pt-4 px-2 pb-2 rounded-xl border border-dashed border-white/10 bg-white/[0.015]">
-              {desktop && <ParcoursCard parcours={desktop} />}
-              {cli && <ParcoursCard parcours={cli} />}
-              <div className="md:col-span-2 text-center text-xs text-muted-foreground -mt-2 pb-1">
-                Interface graphique ou ligne de commande — les deux mènent au même résultat
+          {/* Portes d'entrée secondaires */}
+          <div className="grid md:grid-cols-2 gap-6 pt-6">
+            {quickView && (
+              <div className="flex flex-col gap-2">
+                <p className="text-center text-sm text-muted-foreground">Pour comprendre l&apos;idée avant d&apos;installer</p>
+                <div className="flex-1 [&>a]:h-full"><ParcoursCard parcours={quickView} /></div>
               </div>
-            </div>
+            )}
+            {cli && (
+              <div className="flex flex-col gap-2">
+                <p className="text-center text-sm text-muted-foreground">Si vous préférez travailler dans un terminal</p>
+                <div className="flex-1 [&>a]:h-full"><ParcoursCard parcours={cli} /></div>
+              </div>
+            )}
           </div>
 
-          {/* Flèche merge */}
-          <FlowMerge />
+          <div className="flex justify-center">
+            <FlowArrow label="Ensuite" fromColor="#10b981" toColor="#8b5cf6" />
+          </div>
 
-          {/* 3. Parler à une IA */}
+          {/* 2. Parler à une IA */}
           {promptCraft && (
             <div className="max-w-lg mx-auto">
               <ParcoursCard parcours={promptCraft} />
@@ -492,7 +496,7 @@ export default function TutorialsPage() {
           {/* Flèche simple */}
           <FlowArrow label="Allez plus loin" fromColor="#8b5cf6" toColor="#c084fc" />
 
-          {/* 4. Avancé */}
+          {/* 3. Avancé */}
           {avance && (
             <div className="max-w-lg mx-auto">
               <ParcoursCard parcours={avance} />
@@ -649,7 +653,9 @@ export default function TutorialsPage() {
                         <div className="w-4 h-4 mt-0.5 rounded-full border border-white/20 shrink-0" />
                       )}
                       <Link
-                        href={`/claude-code/tutorials/parcours/${item.parcours}/${item.capsule}`}
+                        href={item.parcours === 'claude-desktop'
+                          ? `${GUIDE_DESKTOP_URL}#${item.capsule}`
+                          : `/claude-code/tutorials/parcours/${item.parcours}/${item.capsule}`}
                         className={cn(
                           'hover:underline transition-colors',
                           done ? 'text-gray-400' : 'text-gray-300 hover:text-white',
@@ -731,7 +737,7 @@ export default function TutorialsPage() {
             En suivant les parcours proposés, vous apprendrez à :
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>Installer et configurer Claude Desktop ou Claude Code CLI</li>
+            <li>Installer Claude Desktop et organiser votre travail dans l&apos;onglet Code</li>
             <li>Structurer vos demandes pour des résultats précis</li>
             <li>Invoquer les bons skills et agents au bon moment</li>
             <li>Planifier avec des pré-plans avant de produire</li>

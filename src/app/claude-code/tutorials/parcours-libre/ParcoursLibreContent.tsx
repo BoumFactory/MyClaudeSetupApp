@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { useTutorialProgress } from '@/contexts/TutorialProgressContext'
 import { PARCOURS, CAPSULES } from '@/data/parcours'
-import type { Parcours, Capsule } from '@/types/tutorial'
+import { GUIDE_DESKTOP_URL, SECTIONS_GUIDE_DESKTOP } from '@/data/claude-desktop-guide'
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Zap,
@@ -65,10 +65,21 @@ export function ParcoursLibreContent() {
         const Icon = ICON_MAP[parcours.icon]
         const colors = COLOR_MAP[parcours.color] ?? DEFAULT_COLORS
 
-        // Récupérer toutes les capsules de ce parcours
-        const capsules = parcours.capsules
-          .map((id) => CAPSULES[id])
-          .filter(Boolean) as Capsule[]
+        // Le parcours Claude Desktop est une page unique : ses cartes mènent aux sections
+        const estGuide = parcours.id === 'claude-desktop'
+        const capsules = estGuide
+          ? SECTIONS_GUIDE_DESKTOP.map((s) => ({
+              id: s.id,
+              title: s.titre,
+              description: s.description,
+              duration: s.duree,
+              tags: s.tags,
+              href: `${GUIDE_DESKTOP_URL}#${s.id}`,
+            }))
+          : parcours.capsules
+              .map((id) => CAPSULES[id])
+              .filter(Boolean)
+              .map((c) => ({ ...c, href: `/claude-code/tutorials/parcours/${parcours.id}/${c.id}` }))
 
         return (
           <section key={parcours.id} className="space-y-6">
@@ -77,7 +88,7 @@ export function ParcoursLibreContent() {
               {Icon && <Icon className={cn('w-6 h-6', colors.text)} />}
               <h2 className="text-2xl font-bold text-white">{parcours.title}</h2>
               <span className={cn('ml-auto text-sm font-medium px-3 py-1 rounded-full', colors.badge)}>
-                {capsules.length} capsule{capsules.length > 1 ? 's' : ''}
+                {capsules.length} {estGuide ? 'section' : 'capsule'}{capsules.length > 1 ? 's' : ''}
               </span>
             </div>
 
@@ -88,7 +99,7 @@ export function ParcoursLibreContent() {
                 return (
                   <Link
                     key={capsule.id}
-                    href={`/claude-code/tutorials/parcours/${parcours.id}/${capsule.id}`}
+                    href={capsule.href}
                     className="block group"
                   >
                     <Card

@@ -247,6 +247,13 @@ export default function PremiereAppTauriPage() {
             navigateur entier. Avec Tauri, les installeurs que l&apos;auteur de ce site a produits pour ses
             applications de classe font entre 1,6 et 7 Mo.
           </p>
+          <p className="text-sm text-muted-foreground">
+            Pour un petit outil avec moins de logiciels à installer, voyez aussi{" "}
+            <Link href="/claude-code/tutorials/premiere-app-go" className="text-amber-400 hover:underline">
+              la première application en Go
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

@@ -13,6 +13,17 @@ const nextConfig = {
       },
     ],
   },
+  // Anciennes capsules Claude Desktop, réunies en une seule page à ancres
+  async redirects() {
+    const guide = '/claude-code/tutorials/parcours/claude-desktop'
+    return [
+      { source: `${guide}/cd-install`, destination: `${guide}#cd-install`, permanent: true },
+      { source: `${guide}/cd-config`, destination: `${guide}#cd-config`, permanent: true },
+      { source: `${guide}/cd-extensions`, destination: `${guide}#cd-connecteurs`, permanent: true },
+      { source: `${guide}/cd-first-prompt`, destination: `${guide}#cd-contexte`, permanent: true },
+      { source: `${guide}/cd-projects`, destination: `${guide}#cd-projets`, permanent: true },
+    ]
+  },
   // Security headers
   async headers() {
     return [

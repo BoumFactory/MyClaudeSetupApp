@@ -71,16 +71,16 @@ export function MainNav() {
               description: "Page d'aiguillage des parcours"
             },
             {
+              title: "Claude Desktop",
+              href: "/claude-code/tutorials/parcours/claude-desktop",
+              icon: Monitor,
+              description: "Parcours principal, conseillé"
+            },
+            {
               title: "Quick View",
               href: "/claude-code/tutorials/parcours/quick-view",
               icon: Shuffle,
               description: "Aperçu rapide des fonctionnalités"
-            },
-            {
-              title: "Claude Desktop",
-              href: "/claude-code/tutorials/parcours/claude-desktop",
-              icon: Monitor,
-              description: "Application graphique — idéal débutants"
             },
             {
               title: "Agents CLI",
@@ -163,6 +163,18 @@ export function MainNav() {
               href: "/claude-code/tutorials/git-install",
               icon: Download,
               description: "Git Bash pour Claude Code"
+            },
+            {
+              title: "Application modulaire",
+              href: "/claude-code/tutorials/architecture-modulaire",
+              icon: Download,
+              description: "Petits fichiers, script de build, un fichier final"
+            },
+            {
+              title: "Première app en Go",
+              href: "/claude-code/tutorials/premiere-app-go",
+              icon: Download,
+              description: "Application de bureau légère"
             },
             {
               title: "Première app Tauri",

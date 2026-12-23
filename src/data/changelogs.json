@@ -1,6 +1,32 @@
 {
   "changelogs": [
     {
+      "id": "2026-12-23",
+      "date": "2026-12-23",
+      "title": "Guide Claude Desktop refondu, applications en Go et architecture modulaire",
+      "categories": ["tutorials"],
+      "changes": [
+        {
+          "title": "Guide Claude Desktop entièrement refondu",
+          "details": "Une seule page avec sommaire, à suivre en paramétrant son application : onglet Code, environnements et dossiers liés, une discussion par tâche, sous-chats et compactage du contexte, skills, mode vocal, connecteurs. C'est désormais le parcours conseillé.",
+          "type": "feature",
+          "highlight": true
+        },
+        {
+          "title": "Nouveau tutoriel : sa première application en Go",
+          "details": "Pourquoi Go convient aux petites applications de bureau, quoi installer, quoi demander à l'agent, et comment choisir entre Go et Tauri.",
+          "type": "feature",
+          "highlight": true
+        },
+        {
+          "title": "Nouveau tutoriel : demander une application modulaire",
+          "details": "De petits fichiers et un script de build qui assemble le fichier final dans dist : l'agent modifie plus facilement, consomme moins de contexte, et le code reste lisible.",
+          "type": "feature",
+          "highlight": true
+        }
+      ]
+    },
+    {
       "id": "2026-10-28",
       "date": "2026-10-28",
       "title": "Vidéos avec Claude Code, diaporamas refondus et packs par skill",

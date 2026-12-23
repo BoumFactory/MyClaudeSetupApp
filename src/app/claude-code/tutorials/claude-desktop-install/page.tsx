@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button"
 import { Breadcrumb } from "@/components/layout/Breadcrumb"
 import { TutorialTracker } from "@/components/analytics/PageTracker"
 import { CodeBlock } from "@/components/ui/code-block"
+import { GUIDE_DESKTOP_URL } from "@/data/claude-desktop-guide"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -102,7 +103,7 @@ export default function ClaudeDesktopInstallPage() {
         </div>
 
         <p className="text-muted-foreground">
-          Claude Desktop est l'application native d'Anthropic pour Windows et macOS. Elle offre
+          Claude Desktop est l'application native d'Anthropic pour Windows, macOS et Linux (en bêta). Elle offre
           une interface graphique complète pour interagir avec Claude, avec trois modes de travail :
         </p>
 
@@ -144,7 +145,7 @@ export default function ClaudeDesktopInstallPage() {
             <div>
               <p className="font-semibold text-emerald-300 mb-1">Alternative visuelle au terminal</p>
               <p className="text-sm text-muted-foreground">
-                L'onglet <strong className="text-foreground">Code</strong> offre les mêmes fonctionnalités que Claude Code CLI,
+                L'onglet <strong className="text-foreground">Code</strong> utilise le même moteur que Claude Code CLI,
                 mais avec une interface graphique plus accessible pour ceux qui préfèrent éviter le terminal.
               </p>
             </div>
@@ -168,7 +169,7 @@ export default function ClaudeDesktopInstallPage() {
               <h3 className="font-semibold">macOS</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Version <strong className="text-foreground">11 (Big Sur)</strong> ou supérieure
+              Version <strong className="text-foreground">13 (Ventura)</strong> ou supérieure
             </p>
           </div>
 
@@ -188,7 +189,7 @@ export default function ClaudeDesktopInstallPage() {
           <div>
             <p className="font-semibold">Un compte Claude</p>
             <p className="text-sm text-muted-foreground">
-              Gratuit ou payant (Pro/Max recommandé pour Claude Code)
+              Payant pour l'onglet Code : Pro, Max, Ultra, Team ou Enterprise. Un compte gratuit donne seulement accès au Chat
             </p>
           </div>
         </div>
@@ -198,7 +199,7 @@ export default function ClaudeDesktopInstallPage() {
           <div>
             <p className="font-semibold">Git (optionnel mais recommandé)</p>
             <p className="text-sm text-muted-foreground">
-              Nécessaire pour l'isolation des sessions (worktrees)
+              Nécessaire seulement pour isoler des sessions (option Worktree)
             </p>
           </div>
         </div>
@@ -227,13 +228,13 @@ export default function ClaudeDesktopInstallPage() {
             {/* Lien vers la page officielle */}
             <div className="text-center">
               <a
-                href="https://claude.ai/download"
+                href="https://claude.com/download"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-6 py-4 rounded-xl bg-gradient-to-r from-cosmic-600 to-nebula-600 hover:from-cosmic-500 hover:to-nebula-500 transition-all text-white font-semibold text-lg shadow-lg hover:shadow-xl hover:scale-105"
               >
                 <Download className="w-6 h-6" />
-                Télécharger sur claude.ai/download
+                Télécharger sur claude.com/download
                 <ExternalLink className="w-5 h-5" />
               </a>
               <p className="text-sm text-muted-foreground mt-3">
@@ -265,14 +266,15 @@ export default function ClaudeDesktopInstallPage() {
             </div>
 
             <div className="p-3 bg-slate-950/50 border border-slate-700 rounded-lg text-sm text-muted-foreground">
-              <strong className="text-foreground">Note Windows ARM64 :</strong> Les sessions locales ne sont pas disponibles sur ARM64, utilisez les sessions distantes à la place.
+              <strong className="text-foreground">Note Windows ARM64 :</strong> sous Windows 11, le téléchargement habituel convient. Sous Windows 10, prenez l'installeur ARM64 indiqué dans la{" "}
+              <a href="https://code.claude.com/docs/fr/desktop" target="_blank" rel="noopener noreferrer" className="text-cosmic-400 hover:underline">documentation officielle</a>.
             </div>
 
             <div className="flex items-start gap-2 bg-amber-950/30 border border-amber-800 rounded-lg p-3">
               <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-muted-foreground">
-                <strong className="text-amber-300">Linux non supporté :</strong> Claude Desktop n'est pas disponible sur Linux.
-                Utilisez <Link href="/claude-code/tutorials/claude-code-install" className="text-cosmic-400 hover:underline">Claude Code CLI</Link> à la place.
+                <strong className="text-amber-300">Linux en bêta :</strong> Claude Desktop s'installe sur Ubuntu (22.04 ou plus récent) et Debian (12 ou plus récent).
+                Suivez le <a href="https://code.claude.com/docs/fr/desktop-linux" target="_blank" rel="noopener noreferrer" className="text-cosmic-400 hover:underline">guide officiel pour Linux</a>.
               </p>
             </div>
           </CardContent>
@@ -403,7 +405,7 @@ export default function ClaudeDesktopInstallPage() {
                   2
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Connectez-vous avec votre compte Claude (email + mot de passe ou SSO)
+                  Connectez-vous avec votre compte Claude
                 </p>
               </div>
 
@@ -419,7 +421,7 @@ export default function ClaudeDesktopInstallPage() {
 
             <div className="p-4 bg-cosmic-950/30 border border-cosmic-800 rounded-lg">
               <p className="text-sm text-muted-foreground">
-                <strong className="text-cosmic-300">Note :</strong> L'application est gratuite à télécharger et utiliser.
+                <strong className="text-cosmic-300">Note :</strong> L'application est gratuite à télécharger.
                 Les fonctionnalités disponibles dépendent de votre abonnement (Free, Pro, Max, Team, Enterprise).
               </p>
             </div>
@@ -455,7 +457,7 @@ export default function ClaudeDesktopInstallPage() {
                 <div>
                   <p className="font-medium mb-1">Cliquez sur l'onglet "Code"</p>
                   <p className="text-sm text-muted-foreground">
-                    En haut à gauche de l'interface, cliquez sur <strong className="text-emerald-300">Code</strong>
+                    En haut de la barre latérale, cliquez sur <strong className="text-emerald-300">Code</strong>
                   </p>
                 </div>
               </div>
@@ -474,7 +476,7 @@ export default function ClaudeDesktopInstallPage() {
                       </p>
                     </div>
                     <div className="p-3 rounded-lg bg-blue-950/30 border border-blue-800">
-                      <p className="font-semibold text-blue-300 text-sm mb-1">Remote</p>
+                      <p className="font-semibold text-blue-300 text-sm mb-1">Cloud</p>
                       <p className="text-xs text-muted-foreground">
                         Exécute dans le cloud, continue même si vous fermez l'app
                       </p>
@@ -490,7 +492,7 @@ export default function ClaudeDesktopInstallPage() {
                 <div>
                   <p className="font-medium mb-1">Sélectionnez un dossier projet</p>
                   <p className="text-sm text-muted-foreground">
-                    Cliquez sur <strong className="text-foreground">Select folder</strong> et choisissez le répertoire de votre projet
+                    Cliquez sur <strong className="text-foreground">Open folder…</strong> (ouvrir un dossier) et choisissez le répertoire de votre projet
                   </p>
                 </div>
               </div>
@@ -526,12 +528,12 @@ export default function ClaudeDesktopInstallPage() {
         </div>
 
         <p className="text-muted-foreground">
-          Contrôlez comment Claude travaille avec le sélecteur de mode à côté du bouton d'envoi :
+          Contrôlez comment Claude travaille avec le sélecteur de mode, sous la zone de saisie :
         </p>
 
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           <div className="p-4 rounded-lg bg-amber-950/30 border border-amber-800">
-            <h3 className="font-semibold text-amber-300 mb-2">Ask (recommandé)</h3>
+            <h3 className="font-semibold text-amber-300 mb-2">Manual (conseillé pour débuter)</h3>
             <p className="text-sm text-muted-foreground">
               Claude demande votre approbation avant chaque modification de fichier ou commande.
               Vous voyez un diff et pouvez accepter ou rejeter.
@@ -539,10 +541,10 @@ export default function ClaudeDesktopInstallPage() {
           </div>
 
           <div className="p-4 rounded-lg bg-emerald-950/30 border border-emerald-800">
-            <h3 className="font-semibold text-emerald-300 mb-2">Code</h3>
+            <h3 className="font-semibold text-emerald-300 mb-2">Accept edits</h3>
             <p className="text-sm text-muted-foreground">
               Claude applique automatiquement les modifications de fichiers mais demande
-              avant d'exécuter des commandes terminal.
+              avant d'exécuter la plupart des autres commandes.
             </p>
           </div>
 
@@ -551,6 +553,14 @@ export default function ClaudeDesktopInstallPage() {
             <p className="text-sm text-muted-foreground">
               Claude crée un plan détaillé pour votre approbation avant de faire
               quoi que ce soit. Idéal pour les tâches complexes.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-lg bg-slate-950/50 border border-slate-700">
+            <h3 className="font-semibold text-slate-200 mb-2">Auto</h3>
+            <p className="text-sm text-muted-foreground">
+              Claude avance sans demander à chaque fois. Un contrôle automatique vérifie les
+              actions à risque.
             </p>
           </div>
         </div>
@@ -569,20 +579,21 @@ export default function ClaudeDesktopInstallPage() {
           <GitBranch className="w-5 h-5 text-cosmic-400 mt-0.5 flex-shrink-0" />
           <div>
             <p className="text-muted-foreground">
-              Cliquez sur <strong className="text-foreground">+ New session</strong> dans la barre latérale
+              Cliquez sur <strong className="text-foreground">+ New</strong> dans la barre latérale
               pour travailler sur plusieurs tâches en parallèle.
             </p>
             <p className="text-sm text-muted-foreground mt-2">
-              Pour les dépôts Git, chaque session obtient sa propre copie isolée du projet (worktrees).
-              Les modifications d'une session n'affectent pas les autres jusqu'au commit.
+              Par défaut, toutes les sessions d'un même dossier modifient les mêmes fichiers. Dans un dépôt
+              Git, l'option <strong className="text-foreground">Worktree</strong>, à activer avant de démarrer,
+              donne à une session sa propre copie du projet.
             </p>
           </div>
         </div>
 
         <div className="p-4 bg-cosmic-950/30 border border-cosmic-800 rounded-lg">
           <p className="text-sm text-muted-foreground">
-            <strong className="text-cosmic-300">Note :</strong> L'isolation des sessions nécessite Git.
-            Sans Git, les sessions dans le même répertoire modifient les mêmes fichiers.
+            <strong className="text-cosmic-300">Note :</strong> L'option Worktree nécessite Git.
+            Pour des cours, elle est rarement utile : évitez simplement de confier le même fichier à deux sessions.
           </p>
         </div>
       </section>
@@ -597,8 +608,8 @@ export default function ClaudeDesktopInstallPage() {
         </div>
 
         <p className="text-muted-foreground">
-          Pour les sessions locales, cliquez sur <strong className="text-foreground">...</strong> avant de démarrer
-          et sélectionnez <strong className="text-foreground">Connectors</strong> pour ajouter des intégrations :
+          Pour les sessions locales, cliquez sur <strong className="text-foreground">+</strong> à côté de la zone de saisie,
+          puis sur <strong className="text-foreground">Add connectors</strong> ou <strong className="text-foreground">Connectors</strong>, pour ajouter des intégrations :
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -644,7 +655,7 @@ export default function ClaudeDesktopInstallPage() {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                <span>Isolation automatique des sessions (worktrees)</span>
+                <span>Isolation des sessions en une option (worktrees)</span>
               </li>
             </ul>
           </div>
@@ -654,7 +665,7 @@ export default function ClaudeDesktopInstallPage() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <CheckCircle className="w-4 h-4 text-cosmic-400 mt-0.5 flex-shrink-0" />
-                <span>Fournisseurs API tiers (Bedrock, Vertex, Foundry)</span>
+                <span>Équipes d'agents coordonnées (agent teams)</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle className="w-4 h-4 text-cosmic-400 mt-0.5 flex-shrink-0" />
@@ -687,7 +698,7 @@ export default function ClaudeDesktopInstallPage() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <a
-            href="https://support.claude.com/en/articles/10065433-installing-claude-desktop"
+            href="https://support.claude.com/fr/articles/10065433-installer-claude-desktop"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-start gap-3 p-4 rounded-lg bg-cosmic-950/30 border border-cosmic-800 hover:border-cosmic-600 transition-colors group"
@@ -699,13 +710,13 @@ export default function ClaudeDesktopInstallPage() {
                 <ExternalLink className="w-3 h-3" />
               </h4>
               <p className="text-xs text-muted-foreground">
-                Guide officiel d'installation
+                Guide officiel d'installation, en français
               </p>
             </div>
           </a>
 
           <a
-            href="https://code.claude.com/docs/en/desktop"
+            href="https://code.claude.com/docs/fr/desktop"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-start gap-3 p-4 rounded-lg bg-cosmic-950/30 border border-cosmic-800 hover:border-cosmic-600 transition-colors group"
@@ -717,7 +728,7 @@ export default function ClaudeDesktopInstallPage() {
                 <ExternalLink className="w-3 h-3" />
               </h4>
               <p className="text-xs text-muted-foreground">
-                Documentation complète de l'onglet Code
+                Documentation complète de l'onglet Code, en français
               </p>
             </div>
           </a>
@@ -739,6 +750,11 @@ export default function ClaudeDesktopInstallPage() {
 
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="cosmic" size="lg">
+            <Link href={GUIDE_DESKTOP_URL} prefetch={false}>
+              Suivre le guide Claude Desktop
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
             <Link href="/claude-code/tutorials/claude-code-config" prefetch={false}>
               Configurer mes outils personnalisés
             </Link>

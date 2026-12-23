@@ -1,4 +1,5 @@
 import { PARCOURS, CAPSULES } from '@/data/parcours'
+import { GUIDE_DESKTOP_URL, SECTIONS_GUIDE_DESKTOP } from '@/data/claude-desktop-guide'
 import { VOCABULARY } from '@/data/vocabulary'
 import { AI_PACKAGES } from '@/data/ai-packages'
 import categoriesData from '@/../public/render/Reveals/categories.json'
@@ -50,6 +51,19 @@ export function buildSearchIndex(): SearchableItem[] {
         type: 'Parcours',
         capsules: `${parcours.capsules.length} capsules`,
       },
+    })
+  }
+
+  // Sections du guide Claude Desktop (une seule page, une ancre par section)
+  for (const section of SECTIONS_GUIDE_DESKTOP) {
+    items.push({
+      id: `guide-${section.id}`,
+      title: `Claude Desktop : ${section.titre}`,
+      description: section.description,
+      category: 'tutoriel',
+      categoryLabel: 'Guide Claude Desktop',
+      tags: section.tags,
+      url: `${GUIDE_DESKTOP_URL}#${section.id}`,
     })
   }
 
@@ -161,6 +175,20 @@ export function buildSearchIndex(): SearchableItem[] {
       description: 'Créer une application locale en demandant tout à Claude Code : Rust, Build Tools, workspace avec cache Rust partagé, installeur Windows',
       url: '/claude-code/tutorials/premiere-app-tauri',
       tags: ['tauri', 'react', 'rust', 'cargo', 'application', 'installeur', 'workspace', 'winget', 'prérequis'],
+    },
+    {
+      id: 'premiere-app-go',
+      title: 'Première application en Go',
+      description: 'Créer une application de bureau légère en Go en demandant tout à l\'agent : installation, projet, tests, fichier exe à partager',
+      url: '/claude-code/tutorials/premiere-app-go',
+      tags: ['go', 'golang', 'application', 'bureau', 'exe', 'léger', 'winget'],
+    },
+    {
+      id: 'architecture-modulaire',
+      title: 'Demander une application modulaire',
+      description: 'De petits fichiers dans src, un script de build, un seul fichier final dans dist : des modifications plus simples et moins de contexte',
+      url: '/claude-code/tutorials/architecture-modulaire',
+      tags: ['modulaire', 'architecture', 'build', 'dist', 'monolithique', 'contexte', 'application', 'html'],
     },
     {
       id: 'connecteurs',
