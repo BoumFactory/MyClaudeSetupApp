@@ -1,4 +1,4 @@
-import { ExternalLink, Wrench, Github, Zap, ArrowRight, ListVideo, Users, Timer, BookOpenCheck, FileText, Puzzle, BarChart3, type LucideIcon } from "lucide-react"
+import { ExternalLink, Wrench, Github, Zap, ArrowRight, ListVideo, Users, Timer, BookOpenCheck, FileText, Puzzle, BarChart3, PenLine, type LucideIcon } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { AddToCartButton } from "@/components/cart/AddToCartButton"
@@ -42,6 +42,7 @@ const OUTILS = {
   violet: { icone: FileText, pastille: "bg-gradient-to-br from-violet-500 to-purple-600" },
   emerald: { icone: Puzzle, pastille: "bg-gradient-to-br from-emerald-500 to-teal-600" },
   amber: { icone: BarChart3, pastille: "bg-gradient-to-br from-amber-500 to-orange-600" },
+  sky: { icone: PenLine, pastille: "bg-gradient-to-br from-sky-500 to-teal-600" },
 } as const
 
 // Toutes les entrées, par slug ; les rubriques ci-dessous les rangent par usage.
@@ -68,7 +69,7 @@ const ENTREES: Record<string, Entree> = Object.fromEntries(
       slug: o.slug,
       nom: o.nom,
       accroche: o.description,
-      badge: "Navigateur",
+      badge: o.telechargementSeul ? "À télécharger" : "Navigateur",
       icone: OUTILS[o.couleur].icone,
       pastille: OUTILS[o.couleur].pastille,
     })),
@@ -86,8 +87,8 @@ const ENTREES: Record<string, Entree> = Object.fromEntries(
 const RUBRIQUES: { titre: string; texte: string; slugs: string[] }[] = [
   {
     titre: "Créer des documents",
-    texte: "Questions flash, fiches d'exercices, devoirs, documents Word et activités Moodle.",
-    slugs: ["qf-studio", "exos-lombards", "loiseau-generator", "stats-datagouv", "h5p-moodle"],
+    texte: "Questions flash, cours et fiches en Typst, devoirs, documents Word et activités Moodle.",
+    slugs: ["qf-studio", "ecriture-typst", "exos-lombards", "loiseau-generator", "stats-datagouv", "h5p-moodle"],
   },
   {
     titre: "Gérer la classe",

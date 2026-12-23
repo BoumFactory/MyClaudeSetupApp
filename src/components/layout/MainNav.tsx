@@ -412,13 +412,19 @@ export function MainNav() {
           title: "Créer des documents",
           isCategory: true,
           icon: FileText,
-          description: "Questions flash, fiches, devoirs, Word, Moodle",
+          description: "Questions flash, Typst, devoirs, Word, Moodle",
           presentations: [
             {
               title: "QF-Studio",
               href: "/claude-code/applications/logiciels/qf-studio",
               icon: Monitor,
               description: "Windows — questions flash, mise à jour automatique"
+            },
+            {
+              title: "Écriture Typst",
+              href: "/claude-code/applications/logiciels/ecriture-typst",
+              icon: FileCode2,
+              description: "À télécharger — cours et fiches en Typst, avec IA"
             },
             {
               title: "Exos Lombards",

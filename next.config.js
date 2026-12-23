@@ -14,10 +14,11 @@ const nextConfig = {
     ],
   },
   // Fichiers lus à l'exécution par les routes de téléchargement (ZIP) : à embarquer
-  // explicitement, sinon ils manqueraient en production. La clé vise la seule
-  // route /api/download (sinon /api/download/check, etc. les embarqueraient aussi).
+  // explicitement, sinon ils manqueraient en production. Clé simple obligatoire :
+  // Turbopack ignore sans prévenir une clé avec (?!...). Elle couvre aussi
+  // /api/download/check, etc. (110 Mo chacune, sous la limite de Vercel).
   outputFileTracingIncludes: {
-    '/api/download(?![-/])': ['./public/download/**/*', './public/render/**/*', './public/images/**/*'],
+    '/api/download': ['./public/download/**/*', './public/render/**/*', './public/images/**/*'],
     '/api/download-package': ['./public/download/Claude-Code-Setup/**/*'],
   },
   // Anciennes capsules Claude Desktop, réunies en une seule page à ancres
@@ -68,6 +69,13 @@ const nextConfig = {
         headers: [
           { key: 'Content-Type', value: 'application/json; charset=utf-8' },
           { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+        ],
+      },
+      {
+        // Écriture Typst (31 Mo) : toujours téléchargée, jamais ouverte sur le site
+        source: '/logiciels/ecriture-typst.html',
+        headers: [
+          { key: 'Content-Disposition', value: 'attachment; filename="ecriture-typst.html"' },
         ],
       },
       {

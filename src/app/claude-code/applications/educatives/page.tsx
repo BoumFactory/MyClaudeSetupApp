@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   description: "Découvrez les applications éducatives créées avec Claude Code pour l'enseignement",
 }
 
+const RECUEIL_PROMPTS = "/download/Applications_educatives/recueil-prompts/recueil-prompts-ia-eleves.html"
+
+const recueilPrompts = [
+  "16 cartes : « Je bloque sur un exercice », « Trouver mon erreur », « Réviser avant un contrôle »…",
+  "De la 6e à la Terminale, avec les chapitres et les compétences de chaque classe.",
+  "Des règles écrites dans le prompt : une question à la fois, sans donner la réponse.",
+  "Des cartes pour apprendre à vérifier une réponse de l'IA et à déclarer son usage.",
+]
+
 /**
  * Page des applications éducatives créées avec Claude Code
  */
@@ -49,22 +58,6 @@ export default function ApplicationsEducativesPage() {
 
   // Applications Tauri (exécutables standalone)
   const tauriApps = [
-    {
-      id: "prompt-manager",
-      title: "Gestionnaire de Prompts",
-      description: "Application pour stocker, organiser et créer des prompts IA de manière simple et ergonomique. Arbre décisionnel, fabricateur de prompts et générateur de résumés.",
-      technologies: ["Tauri", "Rust", "HTML/JS"],
-      features: [
-        "26 actions disponibles (Créer, Réviser, Expliquer...)",
-        "8 templates prédéfinis pour prompts",
-        "Export/Import des prompts en JSON",
-        "Mode sombre disponible"
-      ],
-      downloadPath: "/download/Applications_educatives/stocker-prompts",
-      screenshots: ["/download/Applications_educatives/stocker-prompts/preview.png"],
-      exeName: "prompt-manager.exe",
-      dataFile: "mes-prompts.json",
-    },
     {
       id: "global-revision",
       title: "Application de Révisions",
@@ -126,6 +119,60 @@ export default function ApplicationsEducativesPage() {
               Cette section est en cours de développement. La fonctionnalité permettant de créer
               des applications éducatives avec Claude Code est sortie récemment.
               De nouvelles applications seront progressivement ajoutées à l'avenir.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Recueil de prompts pour les élèves : un fichier HTML autonome */}
+      <section id="recueil-prompts" className="scroll-mt-24 glass-card rounded-xl border-2 border-cosmic-500/30 p-6 md:p-8 space-y-6">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold flex items-center gap-2">
+            <MessageSquare className="w-6 h-6 text-cosmic-400 flex-shrink-0" />
+            Prompts IA pour les élèves
+          </h2>
+          <p className="text-muted-foreground">
+            L&apos;élève choisit sa classe et son besoin, remplit quelques cases, puis copie un prompt complet dans
+            l&apos;IA autorisée par son établissement. L&apos;IA devient un tuteur, pas une machine à réponses.
+          </p>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-6 items-start">
+          <a href="/images/applications/recueil-prompts.webp" target="_blank" rel="noopener noreferrer" title="Ouvrir l'image en grand">
+            <Image
+              src="/images/applications/recueil-prompts.webp"
+              alt="Écran d'accueil du recueil : l'élève choisit sa classe, de la 6e à la Terminale"
+              width={1280}
+              height={860}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="h-auto w-full rounded-xl border border-white/20"
+            />
+          </a>
+          <div className="space-y-5">
+            <ul className="space-y-2.5 text-gray-300">
+              {recueilPrompts.map((texte) => (
+                <li key={texte} className="flex items-start gap-2">
+                  <CheckCircle className="w-4 h-4 text-cosmic-400 mt-1 flex-shrink-0" />
+                  <span>{texte}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <Button asChild variant="cosmic">
+                <a href={RECUEIL_PROMPTS} download>
+                  <Download className="w-4 h-4 mr-2" />
+                  Télécharger (HTML, 0,5 Mo)
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <a href={RECUEIL_PROMPTS} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="w-4 h-4 mr-2" />
+                  Ouvrir dans le navigateur
+                </a>
+              </Button>
+            </div>
+            <p className="text-sm text-gray-400">
+              Un double-clic sur le fichier suffit : rien à installer, aucun compte. Rappelez aux élèves de n&apos;écrire
+              aucune donnée personnelle dans les cases.
             </p>
           </div>
         </div>
@@ -217,7 +264,7 @@ export default function ApplicationsEducativesPage() {
             </ol>
             <div className="mt-4 p-3 bg-purple-950/30 border border-purple-800 rounded-lg">
               <p className="text-xs text-muted-foreground">
-                <strong className="text-purple-300">Personnalisation :</strong> Pour créer vos propres questionnaires ou bases de prompts,
+                <strong className="text-purple-300">Personnalisation :</strong> Pour créer vos propres questionnaires,
                 modifiez le fichier JSON avec vos données puis distribuez-le avec l'exécutable.
               </p>
             </div>

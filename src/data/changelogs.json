@@ -1,6 +1,44 @@
 {
   "changelogs": [
     {
+      "id": "2026-12-24",
+      "date": "2026-12-24",
+      "title": "QF-Studio 0.1.9, Écriture Typst et prompts pour les élèves",
+      "categories": ["applications", "tutorials", "downloads"],
+      "changes": [
+        {
+          "title": "QF-Studio 0.1.9",
+          "details": "Banque de questions mise à jour avec les nouveaux programmes, de la 6e à la Terminale, en LaTeX et en Typst. Choix du rythme de progression et création de questions avec l'IA.",
+          "type": "feature",
+          "highlight": true
+        },
+        {
+          "title": "Écriture Typst : nouvelle version, dans Créer des documents",
+          "details": "L'éditeur Typst en un seul fichier HTML à télécharger : IA intégrée, personnalisation plus poussée, import MathALEA et cartes Anki.",
+          "type": "feature",
+          "highlight": true
+        },
+        {
+          "title": "Installer Typst et le régler dans QF-Studio",
+          "details": "Une nouvelle partie du tutoriel Typst : à quoi sert typst.exe, combien il pèse, comment l'installer, l'utiliser et choisir le moteur Typst dans QF-Studio.",
+          "type": "feature",
+          "highlight": true
+        },
+        {
+          "title": "Prompts IA pour les élèves",
+          "details": "Un recueil de 16 prompts guidés, de la 6e à la Terminale, en un fichier HTML. Il remplace le gestionnaire de prompts.",
+          "type": "feature",
+          "highlight": true
+        },
+        {
+          "title": "Téléchargement d'Écriture Typst réparé",
+          "details": "Le bouton de la page Typst ne lançait pas le téléchargement. Le fichier est maintenant hébergé sur le site.",
+          "type": "fix",
+          "highlight": false
+        }
+      ]
+    },
+    {
       "id": "2026-12-23",
       "date": "2026-12-23",
       "title": "Guide Claude Desktop refondu, applications en Go et architecture modulaire",

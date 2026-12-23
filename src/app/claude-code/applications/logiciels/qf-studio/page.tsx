@@ -26,12 +26,12 @@ const QFSTUDIO_LATEST_NOTES: { version: string; date: string; items: string[] } 
   version: "0.1.9",
   date: "24 décembre 2026",
   items: [
-    "Banque officielle refaite de la 6e à la Terminale, en LaTeX et en Typst : automatismes des nouveaux programmes, solutions plus simples et mieux présentées. À télécharger depuis le tableau de bord (« Contenu officiel »).\r",
-    "Progression : choisissez votre rythme (période, mois, quinzaine, semaine, ou période préparée semaine par semaine).\r",
-    "IA : créez et améliorez des questions en Typst comme en LaTeX.\r",
-    "« Ajouter mon modèle… » : l'IA adapte votre propre modèle de mise en page, avec un aperçu avant l'enregistrement.\r",
-    "Progressions par défaut du collège et du brevet refaites.\r",
-    "Moteur Typst intégré, au choix à côté de LaTeX : compilation bien plus rapide, sans installer TeX.\r",
+    "Banque de questions mise à jour avec les nouveaux programmes, de la 6e à la Terminale, en LaTeX et en Typst : solutions plus simples et mieux présentées. À télécharger depuis le tableau de bord.",
+    "Progression : choisissez votre rythme (période, mois, quinzaine, semaine, ou période préparée semaine par semaine).",
+    "IA : créez et améliorez des questions en Typst comme en LaTeX.",
+    "« Ajouter mon modèle… » : l'IA adapte votre propre modèle de mise en page, avec un aperçu avant l'enregistrement.",
+    "Progressions par défaut du collège et du brevet refaites.",
+    "Moteur Typst intégré, au choix à côté de LaTeX : compilation bien plus rapide, sans installer TeX. À choisir dans Paramètres › Compilation.",
     "Évaluations préparées pour une classe du Planning, et erreurs de compilation plus claires.",
   ],
 }
@@ -70,7 +70,7 @@ export default function QFStudioPage() {
             <p className="text-muted-foreground leading-relaxed">
               Application de bureau pour créer et projeter des <strong>questions flash</strong> en classe.
               Une fois installée, elle se met à jour <strong>toute seule</strong> : vous bénéficiez
-              automatiquement des dernières versions et du contenu officiel, sans réinstaller quoi que ce soit.
+              automatiquement des dernières versions et de la banque de questions, sans réinstaller quoi que ce soit.
             </p>
             <div className="flex flex-wrap gap-1.5">
               <span className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-gray-400">Application desktop</span>
@@ -108,6 +108,26 @@ export default function QFStudioPage() {
                 </p>
               </div>
               <ArrowRight className="w-5 h-5 text-cosmic-400 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            {/* Moteur Typst : livré avec l'application, mais LaTeX est choisi par défaut */}
+            <Link
+              href="/claude-code/tutorials/typst#typst-qf-studio"
+              prefetch={false}
+              className="group flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-4 hover:border-emerald-400/50 transition-all duration-300"
+            >
+              <div className="w-10 h-10 rounded-lg bg-emerald-700 flex items-center justify-center flex-shrink-0">
+                <Zap className="w-5 h-5 text-white" />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-emerald-300 group-hover:text-emerald-200 transition-colors">
+                  Passer au moteur Typst
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  L&apos;application démarre en LaTeX. Le guide montre où choisir Typst, et quoi faire s&apos;il n&apos;est pas trouvé.
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-emerald-400 flex-shrink-0 group-hover:translate-x-1 transition-transform" />
             </Link>
 
             {/* Notes de la derniere version — l'historique complet est dans l'app */}

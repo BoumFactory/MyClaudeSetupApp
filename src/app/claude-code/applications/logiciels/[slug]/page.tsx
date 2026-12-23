@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
+import Image from "next/image"
 import Link from "next/link"
-import { FileText, Puzzle, BarChart3, ExternalLink, Download } from "lucide-react"
+import { FileText, Puzzle, BarChart3, ExternalLink, Download, PenLine } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { AddToCartButton } from "@/components/cart/AddToCartButton"
@@ -42,6 +43,7 @@ const STYLES_OUTIL = {
   violet: { bordure: "border-violet-500/20", pastille: "bg-gradient-to-br from-violet-500 to-purple-600", badge: "bg-violet-500/15 text-violet-400", lien: "text-violet-400", icone: FileText },
   emerald: { bordure: "border-emerald-500/20", pastille: "bg-gradient-to-br from-emerald-500 to-teal-600", badge: "bg-emerald-500/15 text-emerald-400", lien: "text-emerald-400", icone: Puzzle },
   amber: { bordure: "border-amber-500/20", pastille: "bg-gradient-to-br from-amber-500 to-orange-600", badge: "bg-amber-500/15 text-amber-400", lien: "text-amber-400", icone: BarChart3 },
+  sky: { bordure: "border-sky-500/20", pastille: "bg-gradient-to-br from-sky-500 to-teal-600", badge: "bg-sky-500/15 text-sky-300", lien: "text-sky-400", icone: PenLine },
 } as const
 
 function CarteOutilHtml({ outil }: { outil: OutilHtml }) {
@@ -66,24 +68,64 @@ function CarteOutilHtml({ outil }: { outil: OutilHtml }) {
           ))}
         </div>
         <p className="text-sm text-muted-foreground">
-          Application web autonome : utilisez-la directement en ligne, ou téléchargez le fichier HTML
-          et ouvrez-le d&apos;un double-clic, sans installation.
+          {outil.telechargementSeul
+            ? "Application en un seul fichier HTML : téléchargez-le, puis ouvrez-le d'un double-clic, sans installation."
+            : "Application web autonome : utilisez-la directement en ligne, ou téléchargez le fichier HTML et ouvrez-le d'un double-clic, sans installation."}
         </p>
         <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-          <Button asChild variant="nebula">
-            <a href={outil.fichier} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="w-4 h-4 mr-2" />
-              Ouvrir dans le navigateur
-            </a>
-          </Button>
-          <Button asChild variant="outline">
+          {!outil.telechargementSeul && (
+            <Button asChild variant="nebula">
+              <a href={outil.fichier} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="w-4 h-4 mr-2" />
+                Ouvrir dans le navigateur
+              </a>
+            </Button>
+          )}
+          <Button asChild variant={outil.telechargementSeul ? "nebula" : "outline"}>
             <a href={outil.fichier} download>
               <Download className="w-4 h-4 mr-2" />
-              Télécharger (HTML)
+              Télécharger ({outil.poids ? `HTML, ${outil.poids}` : "HTML"})
             </a>
           </Button>
-          <AddToCartButton item={outil.item} />
+          {outil.item && <AddToCartButton item={outil.item} />}
         </div>
+        {outil.image && (
+          <a href={outil.image.src} target="_blank" rel="noopener noreferrer" title="Ouvrir l'image en grand" className="block pt-3">
+            <Image
+              src={outil.image.src}
+              alt={outil.image.alt}
+              width={outil.image.largeur}
+              height={outil.image.hauteur}
+              sizes="(min-width: 768px) 720px, 100vw"
+              className="h-auto w-full rounded-xl border border-white/20"
+            />
+          </a>
+        )}
+        {outil.fonctions && (
+          <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 pt-3">
+            {outil.fonctions.map((f) => (
+              <div key={f.titre}>
+                <dt className="font-semibold text-white">{f.titre}</dt>
+                <dd className="text-sm text-gray-300 mt-0.5">{f.texte}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {outil.aSavoir && (
+          <div className="rounded-lg border border-amber-500/30 bg-amber-950/20 p-4 mt-3">
+            <p className="font-semibold text-amber-200 mb-2">À savoir</p>
+            <ul className="list-disc ml-5 space-y-1.5 text-sm text-gray-300">
+              {outil.aSavoir.map((a) => <li key={a}>{a}</li>)}
+            </ul>
+          </div>
+        )}
+        {outil.liens && (
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm pt-1">
+            {outil.liens.map((l) => (
+              <Link key={l.href} href={l.href} prefetch={false} className={`${s.lien} hover:underline`}>{l.texte}</Link>
+            ))}
+          </p>
+        )}
         {outil.ficheTechnique && (
           <p className="text-xs text-muted-foreground">
             Inclut une <Link href={outil.ficheTechnique} className={`${s.lien} hover:underline`}>fiche technique PDF</Link>

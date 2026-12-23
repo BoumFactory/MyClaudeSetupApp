@@ -2,7 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { GraduationCap, ListChecks, PenLine, Eye, Package, Download, ArrowRight, AlertTriangle } from 'lucide-react'
+import { GraduationCap, ListChecks, PenLine, Eye, Package, MonitorDown, ArrowRight, AlertTriangle } from 'lucide-react'
+import { InstallerTypst } from '@/components/tutorials/typst/InstallerTypst'
 import LanceurFormation from './LanceurFormation'
 
 export const metadata: Metadata = {
@@ -10,9 +11,6 @@ export const metadata: Metadata = {
   description:
     "Apprendre Typst et la suite farfadet en écrivant : des leçons courtes avec un éditeur, la compilation dans le navigateur et un cahier des charges qui se coche tout seul.",
 }
-
-// Application complète (éditeur de documents, modèles, Prompt IA) : un fichier HTML hébergé sur la Forge
-const APP_URL = 'https://forge.apps.education.fr/romaindeschamps/farfadet/-/raw/main/application/ecriture-typst.html'
 
 interface InfosFormation {
   totalGzip: number
@@ -68,6 +66,12 @@ export default function FormationTypstPage() {
           main la suite <code className="text-cosmic-300 bg-cosmic-900/50 px-1.5 py-0.5 rounded text-sm">farfadet</code> :
           cours, exercices, zones de réponse, QCM, tableaux, figures, outils du collège. Tout se passe dans cette page.
         </p>
+        <p className="mt-5">
+          <a href="#installer-typst" className="inline-flex items-center gap-2 text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
+            <MonitorDown className="w-4 h-4" />
+            Installer Typst sur son ordinateur, le régler dans QF-Studio
+          </a>
+        </p>
       </div>
 
       {/* Comment ça marche */}
@@ -106,6 +110,11 @@ export default function FormationTypstPage() {
         <LanceurFormation poids={poids} />
       </div>
 
+      {/* L'exécutable Typst et QF-Studio */}
+      <div className="max-w-4xl mx-auto mb-14">
+        <InstallerTypst />
+      </div>
+
       {/* Pour aller plus loin */}
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <Link href="/claude-code/download-typst-packages" prefetch={false} className="group block">
@@ -120,22 +129,22 @@ export default function FormationTypstPage() {
             <ArrowRight className="w-5 h-5 text-cosmic-400 flex-shrink-0" />
           </div>
         </Link>
-        <a href={APP_URL} download="ecriture-typst.html" className="group block">
+        <Link href="/claude-code/applications/logiciels/ecriture-typst" prefetch={false} className="group block">
           <div className="glass-card h-full rounded-xl p-5 border border-nebula-500/30 hover:border-nebula-400/50 transition-all duration-300 flex items-center gap-4">
             <div className="w-12 h-12 rounded-lg nebula-gradient flex items-center justify-center flex-shrink-0">
-              <Download className="w-6 h-6 text-white" />
+              <PenLine className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
               <h2 className="font-semibold text-white group-hover:text-nebula-300 transition-colors">
                 Application Écriture Typst
               </h2>
               <p className="text-sm text-white/55">
-                L&apos;éditeur complet hors ligne : documents, modèles, Prompt IA, export PDF (un fichier HTML de 29 Mo).
+                L&apos;éditeur complet, à télécharger : modèles, IA, personnalisation, export PDF.
               </p>
             </div>
-            <Download className="w-5 h-5 text-nebula-400 flex-shrink-0" />
+            <ArrowRight className="w-5 h-5 text-nebula-400 flex-shrink-0" />
           </div>
-        </a>
+        </Link>
       </div>
 
       {/* Note */}

@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
       }
 
       const zip = new JSZip()
-      const publicRoot = path.join(process.cwd(), 'public')
+      const publicRoot = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public')
       const resolvedPublicRoot = path.resolve(publicRoot)
 
       const manquants: string[] = []

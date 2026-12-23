@@ -29,8 +29,6 @@ const FORGE_RAW = `${FORGE}/-/raw/main`
 const REPO_URL = FORGE
 const DOC_URL = `${FORGE}/-/blob/main/farfadet-documentation.pdf`
 const README_URL = `${FORGE}/-/blob/main/README.md`
-const APP_URL = `${FORGE_RAW}/application/ecriture-typst.html`
-const APP_PAGE_URL = `${FORGE}/-/blob/main/application/ecriture-typst.html`
 // Hébergée sur le site : la Forge ne gère pas les requêtes partielles, la balise <video> n'y lit pas le fichier
 const VIDEO_URL = '/videos/ecriture-typst-prise-en-main.mp4'
 
@@ -247,36 +245,27 @@ export default function DownloadTypstPackagesPage() {
         </div>
         <p className="text-sm text-white/60 mb-5">
           Un éditeur Typst complet, avec farfadet déjà dedans. Rien à installer : un seul fichier HTML d&apos;environ
-          29 Mo, à ouvrir dans Chrome, Edge ou Firefox. Il fonctionne hors ligne, et vos documents restent sur votre
+          31 Mo, à ouvrir dans Chrome ou Edge. Il fonctionne hors ligne, et vos documents restent sur votre
           poste.
         </p>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-white/65 mb-6">
           <li><strong className="text-white/85">Aperçu en direct</strong>, en version professeur ou élève.</li>
           <li><strong className="text-white/85">Modèles</strong> : cours, fiche d&apos;exercices, évaluation, activité, fiche de révision.</li>
           <li><strong className="text-white/85">Personnalisation</strong> des environnements, de l&apos;en-tête et des titres.</li>
-          <li><strong className="text-white/85">Prompt IA</strong> à coller dans l&apos;assistant de votre choix pour rédiger avec la suite.</li>
+          <li><strong className="text-white/85">IA</strong> : prompts à coller dans votre assistant, ou demande directe avec votre propre clé.</li>
           <li><strong className="text-white/85">Formation</strong> : 13 leçons courtes, corrigées automatiquement.</li>
           <li><strong className="text-white/85">Export</strong> des fichiers .typ et des PDF professeur et élève.</li>
         </ul>
 
         <div className="flex flex-wrap gap-3 mb-6">
-          <a
-            href={APP_URL}
-            download="ecriture-typst.html"
+          <Link
+            href="/claude-code/applications/logiciels/ecriture-typst"
+            prefetch={false}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg cosmic-gradient text-sm font-medium text-white hover:opacity-90 transition-opacity"
           >
             <Download className="w-4 h-4" />
-            Télécharger l&apos;application (29 Mo)
-          </a>
-          <a
-            href={APP_PAGE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white/70 hover:text-white transition-colors"
-          >
-            <ExternalLink className="w-4 h-4" />
-            Page du fichier sur la Forge
-          </a>
+            Page de téléchargement de l&apos;application
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 mb-3">
