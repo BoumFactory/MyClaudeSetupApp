@@ -19,13 +19,14 @@ export const metadata: Metadata = {
 // La mise a jour automatique ne depend PAS de cette page : l'application
 // lit seulement latest.json et les fichiers voisins de la zone gelee.
 // ────────────────────────────────────────────────────────────────────
-const QFSTUDIO_VERSION = "0.1.9"
+const QFSTUDIO_VERSION = "0.1.10"
 const QFSTUDIO_BASE = "https://bfcours.dev/7gOdepBMu5OY2QBKBcd7mGyA/qfstudio"
 const QFSTUDIO_INSTALLER = `${QFSTUDIO_BASE}/QF-Studio_${QFSTUDIO_VERSION}_x64-setup.exe`
 const QFSTUDIO_LATEST_NOTES: { version: string; date: string; items: string[] } = {
-  version: "0.1.9",
+  version: "0.1.10",
   date: "24 décembre 2026",
   items: [
+    "Correctif : la banque officielle téléchargée s'affiche bien dans Templates et dans le Générateur, y compris les questions Typst. Sur certains postes, l'application lisait encore le dossier d'une ancienne version.\r",
     "Banque de questions mise à jour avec les nouveaux programmes, de la 6e à la Terminale, en LaTeX et en Typst : solutions plus simples et mieux présentées. À télécharger depuis le tableau de bord.",
     "Progression : choisissez votre rythme (période, mois, quinzaine, semaine, ou période préparée semaine par semaine).",
     "IA : créez et améliorez des questions en Typst comme en LaTeX.",
