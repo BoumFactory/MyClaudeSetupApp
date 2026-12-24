@@ -19,20 +19,18 @@ export const metadata: Metadata = {
 // La mise a jour automatique ne depend PAS de cette page : l'application
 // lit seulement latest.json et les fichiers voisins de la zone gelee.
 // ────────────────────────────────────────────────────────────────────
-const QFSTUDIO_VERSION = "0.1.10"
+const QFSTUDIO_VERSION = "0.1.11"
 const QFSTUDIO_BASE = "https://bfcours.dev/7gOdepBMu5OY2QBKBcd7mGyA/qfstudio"
 const QFSTUDIO_INSTALLER = `${QFSTUDIO_BASE}/QF-Studio_${QFSTUDIO_VERSION}_x64-setup.exe`
 const QFSTUDIO_LATEST_NOTES: { version: string; date: string; items: string[] } = {
-  version: "0.1.10",
+  version: "0.1.11",
   date: "24 décembre 2026",
   items: [
-    "Banque de questions mise à jour avec les nouveaux programmes, de la 6e à la Terminale, en LaTeX et en Typst : solutions plus simples et mieux présentées. À télécharger depuis le tableau de bord.",
-    "Progression : choisissez votre rythme (période, mois, quinzaine, semaine, ou période préparée semaine par semaine).",
-    "IA : créez et améliorez des questions en Typst comme en LaTeX.",
-    "« Ajouter mon modèle… » : l'IA adapte votre propre modèle de mise en page, avec un aperçu avant l'enregistrement.",
-    "Progressions par défaut du collège et du brevet refaites.",
-    "Moteur Typst intégré, au choix à côté de LaTeX : compilation bien plus rapide, sans installer TeX. À choisir dans Paramètres › Compilation.",
-    "Évaluations préparées pour une classe du Planning, et erreurs de compilation plus claires.",
+    "Nouveau guide illustré de l'application : 10 chapitres et 66 étapes, à lire dans Informations ou à télécharger sur votre ordinateur.",
+    "Paramètres : tous les modèles de mise en page se règlent au même endroit, dans l'onglet Chemins, avec un bouton pour revenir aux valeurs par défaut. Vos chemins sont conservés.",
+    "Correctif : si la Progression ne trouvait plus ses questions à cause d'un mauvais chemin de templates, elle les retrouve toute seule.",
+    "Évaluations : l'analyse s'affiche dès la saisie des résultats, les taux du renforcement sont justes et son seuil fonctionne, les statuts du rapport sont en français.",
+    "Tableau de bord : « Actualiser » met aussi à jour le nombre de classes et d'évaluations.",
   ],
 }
 
